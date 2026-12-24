@@ -798,7 +798,7 @@ En móvil, Downloads enlaza a App Store y Google Play cuando la app esté public
 
 ### Objetivo
 
-Identificar los productos de Verlun (XLR8, Tesoro, Solis CRM y May-O) con el mismo
+Identificar los productos de Verlun (XLR8, Tesoro, Solis CRM, May-O y SignalFrame) con el mismo
 sello, tamaño y posición. Los proyectos personales y los de clientes no lo llevan.
 
 Copia `verlun-signature-dark.svg` y `verlun-signature-light.svg` desde
