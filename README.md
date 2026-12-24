@@ -1,73 +1,82 @@
 <div align="center">
 
-<img src="public/angel-library.webp" alt="Portada de angel.library: el titular «Un segundo cerebro técnico, en disco.», el buscador de toda la biblioteca y las cifras del catálogo" width="880">
+<img src="public/icon.webp" width="112" height="112" alt="angel.library logo">
 
-### Biblioteca personal de conocimiento técnico: 845 entradas en 24 categorías, publicadas como sitio estático en español
+# angel.library
 
-[![Astro](https://img.shields.io/badge/Astro-7-BC52EE?logo=astro&logoColor=white)](https://astro.build)
-[![Starlight](https://img.shields.io/badge/Starlight-0.42-4F46E5?logo=astro&logoColor=white)](https://starlight.astro.build)
-[![TypeScript](https://img.shields.io/badge/TypeScript-6-3178C6?logo=typescript&logoColor=white)](https://www.typescriptlang.org)
-[![Licencia MIT](https://img.shields.io/badge/c%C3%B3digo-MIT-005187)](LICENSE)
+### Personal library of technical knowledge: 845 entries in 24 categories, published as a static site in Spanish
 
-[**Ver el sitio**](https://angel-library.vercel.app) &nbsp;•&nbsp;
-[**Documentación**](docs/ARCHITECTURE.md) &nbsp;•&nbsp;
-[**Añadir contenido**](docs/CONTENT_GUIDE.md) &nbsp;•&nbsp;
-[**Sistema visual**](DESIGN.md)
+[![CI](https://github.com/iangeldm/angel-library/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/iangeldm/angel-library/actions/workflows/ci.yml)
+[![Version](https://img.shields.io/badge/version-0.45.0-10B981)](CHANGELOG.md)
+[![Astro](https://img.shields.io/badge/Astro-7-BC52EE?logo=astro&logoColor=white)](https://astro.build/)
+[![Starlight](https://img.shields.io/badge/Starlight-0-4F46E5?logo=astro&logoColor=white)](https://starlight.astro.build/)
+[![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-4-38B2AC?logo=tailwindcss&logoColor=white)](https://tailwindcss.com/)
+[![TypeScript](https://img.shields.io/badge/TypeScript-6-3178C6?logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
+[![License](https://img.shields.io/badge/license-MIT-000000)](LICENSE)
+[![Buy Me a Coffee](https://img.shields.io/badge/Buy%20Me%20a%20Coffee-iangeldm-FFDD00?logo=buy-me-a-coffee&logoColor=black)](https://buymeacoffee.com/iangeldm)
+
+[**Visit the site**](https://angel-library.vercel.app) &nbsp;•&nbsp;
+[**Getting started**](#getting-started) &nbsp;•&nbsp;
+[**Changelog**](CHANGELOG.md) &nbsp;•&nbsp;
+[**Contributing**](CONTRIBUTING.md) &nbsp;•&nbsp;
+[**Support**](#support-the-project)
+
+[<img src="public/angel-library.webp" width="880" alt="Cover of angel.library: the headline Un segundo cerebro técnico, en disco, the search box of the whole library and the figures of the catalogue">](https://angel-library.vercel.app)
 
 </div>
 
 ---
 
-## Qué es
+## What it is
 
-**845 entradas** repartidas en **24 categorías**, publicadas como sitio estático
-en español. No es un blog: cada entrada existe para que puedas recuperar algo
-concreto —un comando, un patrón, una receta— sin releer un artículo entero.
+**845 entries** in **24 categories**. It isn't a blog: each entry exists so you can
+get back something concrete (a command, a pattern, a recipe) without reading a
+whole article again.
 
-- **La carpeta es la clasificación.** `frontend/astro/astro-islands.md` vive en
-  la categoría Frontend, subcategoría Astro, y se publica en esa misma ruta.
-  Mover el archivo lo recategoriza: no hay base de datos ni panel, y no hay
-  un "tipo" editorial aparte que mantener sincronizado.
-- **Tags cruzan categorías.** Cada entrada declara sus tags como metadata
-  visible en la propia página; no hay una ruta `/tags` que los liste — cada
-  una repetía el árbol completo del sidebar en su HTML y se comía el
-  deployment storage.
-- **Sidebar nativo de Starlight.** Un array estático por categoría, sin
-  descubrimiento por filesystem. Cada subcategoría sigue el orden de
-  aprendizaje de sus entradas (`sidebar.order`).
-- **Tema claro y oscuro**, con un único botón compartido por la portada y
-  la documentación.
+- **The folder is the classification**: `frontend/astro/astro-islands.md` lives in the Frontend category, Astro subcategory, and is published on that same route.
+- **Tags cross categories**: each entry declares its tags and shows them on its own page.
+- **Native Starlight sidebar**: a static array per category, in learning order.
+- **Light and dark themes**, with one button shared by the cover and the documentation.
 
 ## Stack
 
-[Astro](https://astro.build) en modo estático con
-[Starlight](https://starlight.astro.build) para la documentación,
-[Pagefind](https://pagefind.app) para la búsqueda,
-[Expressive Code](https://expressive-code.com) para los bloques de código y
-Tailwind v4 en la portada. Sin backend y sin JavaScript de framework en cliente.
+[Astro](https://astro.build/) with static output and
+[Starlight](https://starlight.astro.build/) for the documentation,
+[Pagefind](https://pagefind.app) for the search,
+[Expressive Code](https://expressive-code.com) for the code blocks and
+[Tailwind CSS](https://tailwindcss.com/) on the cover. No backend and no
+framework JavaScript in the browser.
 
-## Empezar
+## Getting started
 
-Requisitos: Node.js `>=22.12` y pnpm `11`.
+Requirements:
+
+- **Node.js** 26.13.0 or later (the version is in `.nvmrc`)
+- **pnpm** 12.30.1 (set in `packageManager`; don't use npm or yarn)
 
 ```bash
+git clone https://github.com/iangeldm/angel-library.git
+cd angel-library
 pnpm install
 pnpm dev
 ```
 
-| Comando               | Qué hace                                          |
-| --------------------- | ------------------------------------------------- |
-| `pnpm dev`            | Servidor de desarrollo                            |
-| `pnpm build`          | Sitio estático de producción (y sus validaciones) |
-| `pnpm preview`        | Sirve la salida generada                          |
-| `pnpm check`          | Diagnósticos de Astro y TypeScript                |
-| `pnpm eslint`         | Linter                                            |
-| `pnpm prettier:check` | Formato                                           |
+| Command               | What it does                                  |
+| --------------------- | --------------------------------------------- |
+| `pnpm dev`            | Development server on `http://localhost:4321` |
+| `pnpm build`          | Production build                              |
+| `pnpm preview`        | Serve the production build locally            |
+| `pnpm start`          | Serve the production build                    |
+| `pnpm check`          | Type check                                    |
+| `pnpm sync`           | Regenerate Astro's types                      |
+| `pnpm eslint`         | Lint                                          |
+| `pnpm prettier`       | Format the code                               |
+| `pnpm prettier:check` | Check the formatting without writing          |
 
-## Añadir una entrada
+## Add an entry
 
-Crea un `.md` dentro de `src/content/docs/<categoría>/<subcategoría>/` con su
-frontmatter mínimo:
+Create a `.md` in `src/content/docs/<category>/<subcategory>/` with this
+frontmatter:
 
 ```markdown
 ---
@@ -77,43 +86,48 @@ tags: [astro, navegación]
 ---
 ```
 
-El menú se actualiza solo. El paso a paso completo está en
-[`docs/CONTENT_GUIDE.md`](docs/CONTENT_GUIDE.md).
+The menu updates itself. The categories live in `src/config/categories.ts` and the
+menu in `src/config/sidebar.ts`.
 
-Las categorías y subcategorías viven a mano en `src/config/categories.ts` y
-el menú en `src/config/sidebar.ts` — ver [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md).
+## Documentation
 
-## Documentación
+| Document                                         | Contents                                           |
+| ------------------------------------------------ | -------------------------------------------------- |
+| [`CONTRIBUTING.md`](CONTRIBUTING.md)             | How to contribute: bugs, branches, commits and PRs |
+| [`SECURITY.md`](SECURITY.md)                     | How to report a vulnerability privately            |
+| [`CHANGELOG.md`](CHANGELOG.md)                   | History of changes                                 |
+| [`PRODUCT.md`](PRODUCT.md)                       | Product: users, purpose and principles             |
+| [`DESIGN.md`](DESIGN.md)                         | Design system: colors, typography, components      |
+| [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md)   | How the project is built and why                   |
+| [`docs/CONTENT_GUIDE.md`](docs/CONTENT_GUIDE.md) | How to create content, step by step                |
 
-| Documento                                        | Contenido                               |
-| ------------------------------------------------ | --------------------------------------- |
-| [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md)   | Cómo está montado el proyecto y por qué |
-| [`docs/CONTENT_GUIDE.md`](docs/CONTENT_GUIDE.md) | Crear contenido, paso a paso            |
-| [`DESIGN.md`](DESIGN.md)                         | El sistema visual «Tema de editor»      |
-| [`CHANGELOG.md`](CHANGELOG.md)                   | Historial de versiones                  |
-| [`CONTRIBUTING.md`](CONTRIBUTING.md)             | Cómo contribuir                         |
+## Support the project
 
-## Licencias
+If angel.library is useful to you, you can buy me a coffee or give the repo a star ⭐.
 
-- Código: [MIT](LICENSE).
-- Contenido educativo: [CC BY-NC-SA 4.0](LICENSE-CONTENT.md).
-- Marcas y recursos de terceros: conservan la suya.
+[![Buy Me a Coffee](https://img.shields.io/badge/Buy%20Me%20a%20Coffee-Support%20angel.library-FFDD00?style=for-the-badge&logo=buy-me-a-coffee&logoColor=black)](https://buymeacoffee.com/iangeldm)
 
-## Autor
+## License
+
+- Code: [MIT](LICENSE).
+- Educational content: [CC BY-NC-SA 4.0](LICENSE-CONTENT.md).
+- Third-party brands and resources keep their own.
+
+## Author
 
 **Angel De La Torre**
 
 - GitHub: [@iangeldm](https://github.com/iangeldm)
 - LinkedIn: [@iangeldm](https://www.linkedin.com/in/iangeldm)
 - X: [@iangeldm](https://x.com/iangeldm)
-- Website: [angeldm.dev](https://angel-website-pi.vercel.app)
+- Website: [angeldm.dev](https://angeldm.dev)
 
 ---
 
 <div align="center">
 
-Si te gusta este proyecto, no olvides darle una estrella ⭐
-<br />
-Hecho por **Angel DM**
+If anything in this repo helped you, leave a star ⭐
+
+A project by [Angel DM](https://angeldm.dev)
 
 </div>

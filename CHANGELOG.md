@@ -27,6 +27,9 @@ El formato sigue [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y l
 
 ### Cambiado
 
+- README con la estructura común de todos los proyectos: logo, insignias, enlaces, qué es, stack, instalación, documentación, apoyo, licencia y autor.
+- CI con las acciones fijadas por SHA; plantillas de issues y de PR.
+- Dependencias a su última versión exacta. TypeScript sigue en 6.0 porque `typescript-eslint` aún no admite la 7.
 - Cifras del README, `docs/ARCHITECTURE.md` y `PRODUCT.md`: 845 entradas,
   24 categorías y 187 subcategorías.
 
