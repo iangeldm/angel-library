@@ -10,12 +10,15 @@ El formato sigue [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y l
 
 ### Añadido
 
-- **Guía privada `/myapp`**: 19 pasos para iniciar una app de escritorio en Rust
-  (GPUI) o móvil con Expo, con `SITE`, CI, iconos, README y versiones
-  descargables.
-- **Siete pasos nuevos en `/myastro` y `/mynext`**: impeccable con `PRODUCT.md` y
-  `DESIGN.md`, logo e iconos, previsualización con PostSpark, LICENSE y archivos
-  de comunidad, README, Dependabot y cómo seguir creciendo.
+- **Guías privadas `/myrust` y `/myexpo`**: 17 pasos para iniciar una app de
+  escritorio en Rust (GPUI) y 16 para una app móvil con Expo, con `SITE`, CI, iconos
+  y versiones descargables.
+- **Guía privada `/mydocs`**: la documentación común a todos los proyectos, con las
+  plantillas de README, LICENSE, CHANGELOG, CONTRIBUTING, SECURITY, `PRODUCT.md`,
+  `DESIGN.md`, plantillas de GitHub, imagen con PostSpark y firma de Verlun. Las
+  guías de cada tecnología enlazan a ella en vez de repetirla.
+- **Pasos nuevos en `/myastro` y `/mynext`**: impeccable, logo e iconos,
+  `.editorconfig` y `.gitignore`, Dependabot y cómo seguir creciendo.
 - **18 entradas nuevas**.
   - **Recursos**: Algo Lab (Aprendizaje), Jellykit (Herramientas de
     desarrollo), Button Sounds (Animaciones), AWS Amplify (Servicios con
@@ -35,6 +38,8 @@ El formato sigue [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y l
 
 - El CI de `/myastro` y `/mynext` usa Node 26, permisos de solo lectura y acciones
   fijadas por SHA.
+- `/myastro` explica por qué `compressHTML: true` va explícito en Astro 7, y corrige la
+  ruta de `global.css` en el layout y la del manifest en la estructura final.
 - README con la estructura común de todos los proyectos: logo, insignias, enlaces, qué es, stack, instalación, documentación, apoyo, licencia y autor.
 - CI con las acciones fijadas por SHA; plantillas de issues y de PR.
 - Dependencias a su última versión exacta. TypeScript sigue en 6.0 porque `typescript-eslint` aún no admite la 7.

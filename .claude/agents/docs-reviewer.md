@@ -71,7 +71,7 @@ Fix each hit by pointing it at the correct existing entry, or remove it if there
 ### 5. Cross-entry consistency
 
 - Moved or renamed entries: grep `src/` and `docs/` for the old path and update every reference.
-- Numbered guides (e.g. `secrets/myastro.md`, `secrets/mynext.md`): `## N.` headings, "paso N" references and checklists stay in sync
+- Numbered guides (e.g. `secrets/myastro.md`, `secrets/mydocs.md`): `## N.` headings, "paso N" references and checklists stay in sync
   after any insertion or renumbering.
 - New subcategories are registered in both `src/config/categories.ts` and `src/config/sidebar.ts`.
 - Overlapping entries (same tool documented twice, or an entry that should link to a sibling) are flagged or cross-linked via `technologies`.

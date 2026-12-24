@@ -1,6 +1,6 @@
 ---
 title: Configuración inicial de Astro
-description: Paso a paso privado para iniciar un proyecto Astro y mantener siempre la misma estructura, desde la configuración, el CI y el SEO hasta los iconos, la licencia, el README y lo que se documenta después.
+description: Paso a paso privado para iniciar un proyecto Astro y mantener siempre la misma estructura, desde la configuración, el CI y el SEO hasta los iconos y lo que se construye después. La documentación está en /mydocs.
 tags:
   [
     astro,
@@ -24,7 +24,7 @@ technologies:
   - seo/astro/astro-seo-completo
   - skills/ia-skills/skill-fernando-skills
   - skills/ia-skills/skill-impeccable
-  - git/repository-management/repository-licenses
+  - git/repository-management/repository-rules-security
 warnings:
   - "Esta entrada es privada y solo se abre mediante el comando /myastro en la terminal de búsqueda."
   - "Completa únicamente los datos reales del proyecto y conserva en null los campos que no apliquen."
@@ -48,11 +48,15 @@ El recorrido tiene tres tramos:
 | Pasos | Qué se consigue |
 | ----- | --------------- |
 | 1 a 12 | Proyecto configurado, con CI, `SITE` y SEO |
-| 13 a 19 | Skills, identidad visual, licencia, README y actualizaciones |
-| 20 a 22 | Cómo seguir creciendo y comprobación final |
+| 13 a 17 | Skills, iconos, documentación y actualizaciones |
+| 18 a 20 | Cómo seguir creciendo y comprobación final |
 
 Es una guía para un proyecto que empieza: crea lo básico y explica qué se añade
 después y cuándo. No rellenes una sección con contenido inventado.
+
+Los documentos del repositorio (README, licencia, seguridad, contribución y demás)
+no dependen de la tecnología: están en [/mydocs](/secrets/mydocs) y esta guía te
+manda allí cuando toca.
 
 ## 1. Crear el proyecto Astro
 
@@ -232,7 +236,7 @@ push a la misma rama.
 
 Las acciones van fijadas por el SHA del commit, con la versión en un comentario.
 Una etiqueta como `@v7` puede moverse a otro código; un SHA no. No hay que
-actualizarlas a mano: lo hace Dependabot (paso 19).
+actualizarlas a mano: lo hace Dependabot (paso 17).
 
 `--frozen-lockfile` hace fallar el job si el lockfile no coincide con
 `package.json`, en vez de resolver versiones nuevas silenciosamente en CI —
@@ -287,11 +291,15 @@ export default defineConfig({
 | site          | Origen absoluto usado para canonical, sitemap y URLs sociales |
 | output        | static genera HTML durante el build                           |
 | trailingSlash | Evita publicar dos formas de una misma URL                    |
-| compressHTML  | Reduce el HTML generado                                       |
+| compressHTML  | Reduce el HTML sin quitar espacios entre texto y enlaces      |
 
 Reemplaza example.com por el dominio definitivo. Si todavía no existe, usa el
 dominio previsto y corrígelo antes de desplegar. base solo se agrega cuando el
 sitio se publica dentro de una subruta, por ejemplo /docs.
+
+Escribe `compressHTML: true` de forma explícita: el valor por defecto de Astro 7 es
+`"jsx"`, que elimina el espacio entre un texto y el enlace que le sigue cuando están
+en líneas distintas.
 
 ## 5. (Opcional) Preparar Vercel para renderizado bajo demanda
 
@@ -859,6 +867,11 @@ Si una futura sección necesita esos datos, completa sus listas; si el catálogo
 crece (slug, precio, imágenes o SEO por servicio), sácalo de aquí y llévalo a
 su propia colección de contenido.
 
+Conserva la forma completa del objeto en todos los proyectos: los campos que no
+apliquen quedan en `null`, no se borran. Así cada dato está siempre en el mismo
+sitio. Lo que lee `SITE` debe omitir la etiqueta o la propiedad cuando el valor es
+`null`; de lo contrario el HTML mostraría el texto "null".
+
 ## 11. Implementar el SEO de Astro
 
 Esta sección sigue la implementación documentada en SEO completo en Astro. El
@@ -1288,7 +1301,7 @@ import {
   servicesLd,
   webSiteLd
 } from "@/libs/seo"
-import "@/styles/globals.css"
+import "@/styles/global.css"
 
 interface Props {
   title?: string
@@ -1456,55 +1469,48 @@ public/
 La imagen social debe medir 1200 × 630 si SITE declara esas dimensiones. Verifica
 que todas las rutas usadas por BaseHead, manifest y JSON-LD existan realmente.
 
-## 12. Añadir los archivos del repositorio
+## 12. Añadir los archivos de configuración
 
 ### Objetivo
 
-Presentar el proyecto correctamente en GitHub sin crear documentos vacíos que
-nadie mantendrá.
+Dejar iguales en todos los equipos el formato básico y lo que no se versiona.
 
-```text
-.
-├── .editorconfig
-├── .env.example
-├── .gitignore
-├── .prettierignore
-├── .prettierrc
-├── eslint.config.mjs
-├── CHANGELOG.md
-├── CONTRIBUTING.md
-├── LICENSE
-├── LICENSE-CONTENT.md
-├── README.md
-├── SECURITY.md
-└── .github/
-    ├── CODEOWNERS
-    ├── ISSUE_TEMPLATE/
-    ├── PULL_REQUEST_TEMPLATE.md
-    └── workflows/ci.yml
+```ini title=".editorconfig"
+root = true
+
+[*]
+charset = utf-8
+end_of_line = lf
+indent_style = space
+indent_size = 2
+insert_final_newline = true
+trim_trailing_whitespace = true
+
+[*.md]
+trim_trailing_whitespace = false
 ```
 
-| Archivo              | Contenido mínimo                                                     |
-| -------------------- | -------------------------------------------------------------------- |
-| `README.md`          | Propósito, requisitos, instalación, scripts, estructura y despliegue |
-| `LICENSE`            | Licencia MIT para el código                                          |
-| `LICENSE-CONTENT.md` | Condiciones de uso de documentación, textos y recursos visuales      |
-| `CHANGELOG.md`       | Cambios agrupados por versión                                        |
-| `CONTRIBUTING.md`    | Ramas, commits, comprobaciones y pull requests                       |
-| `SECURITY.md`        | Canal privado para reportes y versiones soportadas                   |
-| `.env.example`       | Variables requeridas sin secretos                                    |
-| `.gitignore`         | `node_modules`, `dist`, `.astro`, `.env` y artefactos locales        |
-| `.editorconfig`      | UTF-8, LF, espacios y tamaño de indentación                          |
-| `eslint.config.mjs`  | Configuración de ESLint (paso 9)                                     |
+```text title=".gitignore"
+node_modules
+dist
+.astro
+.vercel
+coverage
+.env
+.env.*
+!.env.example
+*.log
+.DS_Store
+.claude/settings.local.json
+.impeccable/config.local.json
+```
 
-`.github/workflows/ci.yml` ya existe desde el paso 3 — aquí solo aparece para
-que el árbol muestre el repositorio completo. `CODEOWNERS`, plantillas de
-Issues y pull requests se agregan cuando exista una persona responsable de
-mantenerlos. Nunca guardes tokens reales en ejemplos,
-logs de CI, Issues o capturas de pantalla.
+Si el proyecto usa variables de entorno, versiona una plantilla `.env.example` con
+los nombres y sin valores reales.
 
-Este paso solo enumera los archivos. El texto de cada uno está más abajo:
-`LICENSE` y los de comunidad en el paso 17, y el README en el paso 18.
+Nunca guardes tokens reales en ejemplos, logs de CI, Issues o capturas de pantalla.
+
+El resto de archivos de la raíz son documentos: se escriben en el paso 16.
 
 ## 13. Instalar las skills de Fernando (fernando-skills)
 
@@ -1568,14 +1574,13 @@ Revisa el diff antes del commit: es contenido de terceros que entra al
 repositorio y que el agente obedecerá. Para actualizarlas usa
 `npx skills update`; para quitarlas, `npx skills@latest remove Klerith/fernando-skills`.
 
-## 14. Instalar impeccable y definir producto y diseño
+## 14. Instalar impeccable
 
 ### Objetivo
 
-Dejar escritos quién usa el proyecto, para qué y cómo se ve, antes de construir
-la primera pantalla. [Impeccable](/skills/ia-skills/skill-impeccable) es la
-skill de diseño; `PRODUCT.md` y `DESIGN.md` son los dos archivos que lee antes de
-cada cambio.
+Instalar la skill de diseño antes de construir la primera pantalla.
+[Impeccable](/skills/ia-skills/skill-impeccable) lee `PRODUCT.md` y `DESIGN.md` antes
+de cada cambio; sus plantillas están en el paso 3 de [/mydocs](/secrets/mydocs).
 
 Desde la raíz del proyecto:
 
@@ -1589,77 +1594,15 @@ Reinicia el agente y, dentro de él, crea el contexto del producto:
 /impeccable init
 ```
 
-`init` hace preguntas y escribe `PRODUCT.md`. Si prefieres empezarlo a mano,
-esta es la base:
-
-```markdown title="PRODUCT.md"
-# Product
-
-## Platform
-
-<!-- web -->
-
-## Users
-
-- **Primary:** who uses it, where and to do what.
-
-## Product Purpose
-
-What it does and how you know it worked, in two or three sentences.
-
-## Positioning
-
-- What makes it different. Only facts, no promises.
-
-## Voice
-
-- How it speaks to the user. Words it uses and words it avoids.
-
-## Out of scope
-
-- What it will not do, so nobody builds it by accident.
-```
-
-`DESIGN.md` se escribe en dos momentos:
-
-| Cuándo                        | Qué contiene                                                             |
-| ----------------------------- | ------------------------------------------------------------------------ |
-| Ahora                         | Solo lo decidido: colores de marca, tipografía y tono visual             |
-| Con las primeras pantallas    | `/impeccable document` lo completa a partir de los estilos ya construidos |
-
-```markdown title="DESIGN.md"
-# Design
-
-## Direction
-
-One sentence: how it should feel and what it must not look like.
-
-## Colors
-
-| Token        | Value | Use                |
-| ------------ | ----- | ------------------ |
-| `brand`      |       | Logo, main actions |
-| `background` |       | Base surface       |
-| `foreground` |       | Text               |
-
-## Typography
-
-- Headings:
-- Body:
-
-## Components
-
-<!-- Completed by /impeccable document once they exist. -->
-```
-
 El orden de uso durante el desarrollo:
 
-| Momento                 | Comando                                |
-| ----------------------- | -------------------------------------- |
-| Antes de una pantalla   | `/impeccable shape <pantalla>`         |
-| Pantalla terminada      | `/impeccable critique <pantalla>`      |
-| Antes de publicar       | `/impeccable audit` y `/impeccable polish` |
-| Actualizar la skill     | `npx impeccable update`                |
+| Momento               | Comando                                    |
+| --------------------- | ------------------------------------------ |
+| Antes de una pantalla | `/impeccable shape <pantalla>`             |
+| Pantalla terminada    | `/impeccable critique <pantalla>`          |
+| Primeras pantallas    | `/impeccable document` completa `DESIGN.md` |
+| Antes de publicar     | `/impeccable audit` y `/impeccable polish` |
+| Actualizar la skill   | `npx impeccable update`                    |
 
 `npx impeccable detect src/` revisa la interfaz sin gastar tokens y devuelve un
 código distinto de cero si encuentra algo, así que también sirve en CI cuando el
@@ -1667,7 +1610,7 @@ proyecto ya tenga pantallas.
 
 Versiona `PRODUCT.md`, `DESIGN.md` y `.impeccable/config.json`. No versiones
 `.impeccable/config.local.json`, que es de cada equipo. Añade la carpeta a las
-exclusiones de Prettier si el proyecto lo usa:
+exclusiones de Prettier:
 
 ```text title=".prettierignore (añadir)"
 .impeccable
@@ -1732,7 +1675,7 @@ node scripts/icons.mjs
 ```
 
 La imagen social (`public/opengraph-image.png`, 1200 × 630) no sale del script: se hace
-en el paso 16 junto con la previsualización.
+en el paso 16, junto con la previsualización.
 
 Para los iconos de la interfaz elige una sola librería y no mezcles estilos.
 [Lucide](https://lucide.dev) cubre casi todo:
@@ -1744,437 +1687,38 @@ pnpm add @lucide/astro
 Los logos de otras marcas van como SVG propios en `src/components/icons/`, con su
 nombre accesible cuando no los acompaña un texto.
 
-## 16. Preparar la imagen de previsualización con PostSpark
+## 16. Documentar el proyecto con /mydocs
 
 ### Objetivo
 
-Decidir ahora cómo se harán las capturas para que todas compartan el mismo
-aspecto. En un proyecto recién creado todavía no hay nada que enseñar: deja la
-carpeta y las reglas listas, y haz la imagen cuando exista la primera pantalla
-terminada.
-
-[PostSpark](https://postspark.app) es un editor web que coloca una captura sobre
-un fondo, con marco de navegador o de dispositivo, y exporta en PNG, JPG o MP4.
-
-1. Abre el proyecto en `http://localhost:4321` con datos de ejemplo. Nunca con datos reales, correos o
-   claves a la vista.
-2. Captura la ventana a 2x para que el texto se lea en pantallas de alta densidad.
-3. En PostSpark elige un marco de navegador.
-4. Usa como fondo el color de marca de `DESIGN.md`.
-5. Exporta en PNG y guarda cada imagen en su sitio:
-
-| Imagen                | Tamaño                  | Dónde va                          |
-| --------------------- | ----------------------- | --------------------------------- |
-| Previsualización      | 1760 px de ancho        | `docs/img/preview.png`            |
-| Tarjeta para redes    | 1200 × 630              | `public/opengraph-image.png` |
-
-El README muestra la previsualización a 880 px, la mitad de su ancho real, y por
-eso se ve nítida. Procura que cada PNG pese menos de 1 MB.
-
-Anota los ajustes elegidos para repetirlos en la siguiente captura:
-
-```markdown title="docs/img/README.md"
-# Project images
-
-Made with [PostSpark](https://postspark.app). Keep the same settings in all of them.
-
-| Setting    | Value |
-| ---------- | ----- |
-| Background |       |
-| Frame      |       |
-| Padding    |       |
-| Shadow     |       |
-
-Retake them when the interface changes. Sample data only.
-```
-
-Si más adelante un vídeo explica mejor el proyecto, expórtalo en MP4, arrástralo
-al editor del README en GitHub y deja la URL que genera sola en una línea: GitHub
-la convierte en un reproductor.
-
-## 17. Escribir LICENSE y los archivos de comunidad
-
-### Objetivo
-
-Rellenar los archivos que el paso 12 solo enumeró. Todos los proyectos usan
-los mismos textos: cambia `mi-proyecto` y el nombre visible, y deja el resto.
-
-Van en inglés, igual que el README, para que cualquiera pueda contribuir.
-
-### Licencia
-
-MIT es la opción por defecto. Si el proyecto parte de otro o necesita más
-restricciones, compara antes en
-[licencias de software](/git/repository-management/repository-licenses): un fork
-de un proyecto GPL conserva la GPL.
-
-```text title="LICENSE"
-MIT License
-
-Copyright (c) 2026 Angel De La Torre
-
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
-
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
-
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
-```
-
-Actualiza el año. En los productos de Verlun el titular es
-`Verlun (https://verlun.com)`.
-
-### Historial de cambios
-
-```markdown title="CHANGELOG.md"
-# Changelog
-
-All notable changes to this project will be documented in this file.
-
-The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
-and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
-
-## [Unreleased]
-
-### Added
-
-- Project foundation: configuration, CI and documentation.
-```
-
-Cada cambio visible se anota en `Unreleased` dentro del mismo commit. Al publicar,
-ese bloque pasa a llamarse `[X.Y.Z] — AAAA-MM-DD` y se abre uno nuevo.
-
-### Contribuir
-
-```markdown title="CONTRIBUTING.md"
-# Contributing to My Project
-
-Thanks for your interest in contributing to this project!
-
-## Ways to contribute
-
-- **Report a bug:** use the
-  [Bug report](https://github.com/iangeldm/mi-proyecto/issues/new/choose) template
-  with the steps to reproduce it. Never include keys, passwords or personal data.
-- **Suggest an improvement:** use the Feature request template and explain what
-  problem it solves.
-- **Report a vulnerability:** not in a public issue, follow [SECURITY.md](SECURITY.md).
-
-## Contribute code
-
-1. Fork the repository and clone your fork.
-2. Create a branch: `git checkout -b feat/my-feature`.
-3. Make your changes.
-4. Run `pnpm check`, `pnpm eslint`, `pnpm prettier:check`, `pnpm build`.
-5. Commit following the structure below.
-6. Open a pull request against `main`.
-
-The requirements and installation steps are in the
-[README](README.md#getting-started).
-
-## Commit structure
-
-`type(scope): description`
-
-| Type       | Use                                 |
-| ---------- | ----------------------------------- |
-| `feat`     | New feature                         |
-| `fix`      | Bug fix                             |
-| `docs`     | Documentation                       |
-| `style`    | Formatting or visual changes        |
-| `refactor` | Same behavior, different code       |
-| `perf`     | Performance improvement             |
-| `test`     | Tests                               |
-| `chore`    | Dependencies, configuration, CI     |
-```
-
-### Seguridad
-
-```markdown title="SECURITY.md"
-# Security Policy
-
-## Supported versions
-
-Only the latest version, on the `main` branch, receives security fixes.
-
-## Reporting a vulnerability
-
-**Please do not open a public issue to report vulnerabilities.** Use GitHub's
-private channel:
-[Report a vulnerability](https://github.com/iangeldm/mi-proyecto/security/advisories/new).
-
-Include the type of vulnerability, where it is, the steps to reproduce it and its
-estimated impact. You will get a first answer as soon as possible, and credit for
-the report if you want it.
-```
-
-### Plantillas de GitHub
-
-```yaml title=".github/ISSUE_TEMPLATE/bug_report.yml"
-name: Bug report
-description: Something doesn't work as it should
-title: "fix: "
-labels: ["bug"]
-body:
-  - type: markdown
-    attributes:
-      value: "Thanks for reporting. **Don't include keys, tokens or personal data.**"
-  - type: textarea
-    id: description
-    attributes:
-      label: Description
-      description: What happens and what you expected to happen.
-    validations:
-      required: true
-  - type: textarea
-    id: steps
-    attributes:
-      label: Steps to reproduce
-    validations:
-      required: true
-  - type: input
-    id: environment
-    attributes:
-      label: Environment
-      placeholder: "Windows 11, Chrome 140"
-```
-
-```yaml title=".github/ISSUE_TEMPLATE/feature_request.yml"
-name: Feature request
-description: Propose an improvement or a new feature
-title: "feat: "
-labels: ["enhancement"]
-body:
-  - type: textarea
-    id: problem
-    attributes:
-      label: Problem
-      description: What problem it solves or what need it covers.
-    validations:
-      required: true
-  - type: textarea
-    id: solution
-    attributes:
-      label: Proposed solution
-    validations:
-      required: true
-```
-
-```yaml title=".github/ISSUE_TEMPLATE/config.yml"
-blank_issues_enabled: false
-contact_links:
-  - name: Report a vulnerability
-    url: https://github.com/iangeldm/mi-proyecto/security/advisories/new
-    about: Report security problems privately.
-```
-
-```markdown title=".github/PULL_REQUEST_TEMPLATE.md"
-## What changes
-
-<!-- Short summary of the changes and their motivation. -->
-
-Closes #
-
-## Checklist
-
-- [ ] `pnpm check`, `pnpm eslint`, `pnpm prettier:check`, `pnpm build` pass
-- [ ] No secrets or real data in the code
-- [ ] `CHANGELOG.md` and documentation updated (if applicable)
-
-## Screenshots
-
-<!-- If there are visual changes. -->
-```
-
-```yaml title=".github/FUNDING.yml"
-buy_me_a_coffee: iangeldm
-```
-
-El enlace de `SECURITY.md` solo funciona si el repositorio acepta reportes
-privados. Actívalo una vez, junto con la descripción y los temas:
-
-```bash
-gh api -X PUT repos/iangeldm/mi-proyecto/private-vulnerability-reporting
-gh repo edit iangeldm/mi-proyecto --description "Short description" --add-topic typescript
-```
-
-Los reportes privados solo están disponibles en repositorios públicos.
-
-## 18. Escribir el README
-
-### Objetivo
-
-Que todos los repositorios se lean igual. El orden no cambia de un proyecto a
-otro; solo cambia el contenido.
-
-| Orden | Sección                 | Qué va                                                              |
-| ----- | ----------------------- | ------------------------------------------------------------------- |
-| 1     | Logo                    | Centrado, 112 × 112, lo primero que se ve                           |
-| 2     | Nombre y frase          | Una frase que diga qué es, sin adjetivos vacíos                     |
-| 3     | Insignias               | CI, versión, tecnologías principales, licencia y Buy Me a Coffee    |
-| 4     | Enlaces                 | Los sitios a los que la gente quiere ir                             |
-| 5     | Imagen                  | La previsualización del paso 16, después de los enlaces            |
-| 6     | What it is              | Dos o tres frases y una lista corta                                 |
-| 7     | Secciones propias       | Solo si aportan: Features, Performance                              |
-| 8     | Stack                   | Con qué está hecho y por qué                                        |
-| 9     | Getting started         | Requisitos, instalación y comandos                                  |
-| 10    | Documentation           | Tabla con cada documento                                            |
-| 11    | Roadmap                 | Hecho y pendiente                                                   |
-| 12    | Support, License, Author | Siempre iguales                                                    |
-| 13    | Cierre                  | La firma, sin cambiar una palabra                                   |
-
-````markdown title="README.md"
-<div align="center">
-
-<img src="public/brand/logo.png" width="112" height="112" alt="My Project logo">
-
-# My Project
-
-### One sentence that says what it is and who it is for
-
-[![CI](https://github.com/iangeldm/mi-proyecto/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/iangeldm/mi-proyecto/actions/workflows/ci.yml)
-[![Version](https://img.shields.io/badge/version-0.1.0-10B981)](CHANGELOG.md)
-[![Astro](https://img.shields.io/badge/Astro-BC52EE?logo=astro&logoColor=white)](https://astro.build/)
-[![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-4-38B2AC?logo=tailwindcss&logoColor=white)](https://tailwindcss.com/)
-[![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
-[![License](https://img.shields.io/badge/license-MIT-000000)](LICENSE)
-[![Buy Me a Coffee](https://img.shields.io/badge/Buy%20Me%20a%20Coffee-iangeldm-FFDD00?logo=buy-me-a-coffee&logoColor=black)](https://buymeacoffee.com/iangeldm)
-
-[**Open the site**](https://example.com) &nbsp;•&nbsp;
-[**Changelog**](CHANGELOG.md) &nbsp;•&nbsp;
-[**Contributing**](CONTRIBUTING.md) &nbsp;•&nbsp;
-[**Support**](#support-the-project)
-
-<!-- Uncomment it when docs/img/preview.png exists.
-<img src="docs/img/preview.png" width="880" alt="Describe what the image shows">
--->
-
-</div>
-
----
-
-## What it is
-
-Two or three sentences: what it does, for whom and what makes it different.
-
-- **First feature:** what the user gets.
-- **Second feature:** what the user gets.
-
-## Stack
-
-Built with [Astro](https://astro.build/) and
-[TypeScript](https://www.typescriptlang.org/), styled with
-[Tailwind CSS](https://tailwindcss.com/) 4.
-
-## Getting started
-
-Requirements:
-
-- **Node.js** ≥ 26.13.0
-- **pnpm** (the version pinned in `packageManager`)
-
-```bash
-git clone https://github.com/iangeldm/mi-proyecto.git
-cd mi-proyecto
-pnpm install
-pnpm dev
-```
-
-The project runs at `http://localhost:4321`.
-
-| Command               | What it does                    |
-| --------------------- | ------------------------------- |
-| `pnpm dev`            | Development server              |
-| `pnpm build`          | Production build                |
-| `pnpm preview`        | Serves the build locally        |
-| `pnpm check`          | Type checking                   |
-| `pnpm eslint`         | Lint the whole project          |
-| `pnpm prettier`       | Format the code                 |
-| `pnpm prettier:check` | Check the format without changes |
-
-## Documentation
-
-| Document                             | Contents                                    |
-| ------------------------------------ | ------------------------------------------- |
-| [`PRODUCT.md`](PRODUCT.md)           | Users, purpose and voice                    |
-| [`DESIGN.md`](DESIGN.md)             | Visual system                               |
-| [`CHANGELOG.md`](CHANGELOG.md)       | Version history                             |
-| [`CONTRIBUTING.md`](CONTRIBUTING.md) | How to contribute                           |
-| [`SECURITY.md`](SECURITY.md)         | Supported versions and how to report a flaw |
-
-## Roadmap
-
-- [x] Project foundation: configuration, CI and documentation
-- [ ] First screen
-
-## Support the project
-
-If My Project helps you, you can buy me a coffee or give the repo a star ⭐.
-
-[![Buy Me a Coffee](https://img.shields.io/badge/Buy%20Me%20a%20Coffee-Support%20My%20Project-FFDD00?style=for-the-badge&logo=buy-me-a-coffee&logoColor=black)](https://buymeacoffee.com/iangeldm)
-
-## License
-
-Code released under the [MIT](LICENSE) license. You can use, copy, modify and
-distribute it for anything you like, on one condition: keep the copyright notice.
-
-## Author
-
-**Angel De La Torre**
-
-- GitHub: [@iangeldm](https://github.com/iangeldm)
-- LinkedIn: [@iangeldm](https://www.linkedin.com/in/iangeldm)
-- X: [@iangeldm](https://x.com/iangeldm)
-- Website: [angeldm.dev](https://angeldm.dev)
-
----
-
-<div align="center">
-
-If anything in this repo helped you, leave a star ⭐
-
-A project by [Angel DM](https://angeldm.dev)
-
-</div>
-````
-
-Reglas para mantenerlo:
-
-- Describe solo lo que ya existe. Lo que falta va en Roadmap.
-- Borra una sección antes que dejarla vacía.
-- Un documento entra en la tabla cuando se crea, no antes.
-- La insignia de versión coincide con el número real del proyecto.
-
-### Si el proyecto es de Verlun
-
-Copia `verlun-signature-dark.svg` y `verlun-signature-light.svg` desde
-`tesoro-app/public/brand` y añade la firma al final del cierre, después de
-"A project by":
-
-```html title="README.md (cierre)"
-<a href="https://verlun.com">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="docs/img/verlun-signature-dark.svg">
-    <img src="docs/img/verlun-signature-light.svg" width="136" height="48" alt="Developed by Verlun">
-  </picture>
-</a>
-```
-
-En el pie de la web va a la izquierda, debajo del logo del producto y por encima
-del copyright. `LICENSE`, privacidad y contacto quedan a nombre de Verlun.
-
-## 19. Mantener el CI y las dependencias al día
+Escribir el README, la licencia y el resto de documentos con las mismas plantillas
+que todos los proyectos. Son comunes a cualquier tecnología y viven en su propia
+guía: [/mydocs](/secrets/mydocs). Ábrela y sigue sus pasos; no escribas estos archivos
+de memoria.
+
+| Archivo                                       | Paso de /mydocs |
+| --------------------------------------------- | --------------- |
+| `PRODUCT.md` y `DESIGN.md`                    | 3               |
+| `docs/img/README.md` y la previsualización    | 4               |
+| `LICENSE`                                     | 5               |
+| `CHANGELOG.md`                                | 6               |
+| `CONTRIBUTING.md`                             | 7               |
+| `SECURITY.md`                                 | 8               |
+| `.github/` (issues, pull request y `FUNDING.yml`) | 9           |
+| `README.md`                                   | 10              |
+| Firma de Verlun, solo en sus productos        | 11              |
+
+Los datos propios de esta tecnología son:
+
+| Dato               | Valor                                                            |
+| ------------------ | ---------------------------------------------------------------- |
+| Logo del README    | `public/brand/logo.png`                                          |
+| Tarjeta para redes | `public/opengraph-image.png`, 1200 × 630 |
+| Marco de PostSpark | Navegador                                                        |
+| Se abre en         | `http://localhost:4321`                                          |
+| Comprobaciones     | `pnpm check`, `pnpm eslint`, `pnpm prettier:check`, `pnpm build` |
+
+## 17. Mantener el CI y las dependencias al día
 
 ### Objetivo
 
@@ -2225,7 +1769,7 @@ Protege `main` cuando el CI esté en verde por primera vez: en **Settings →
 Rules**, exige que pasen `quality` y `build`. Más detalle en
 [reglas y seguridad del repositorio](/git/repository-management/repository-rules-security).
 
-## 20. Construir y documentar lo que viene después
+## 18. Construir y documentar lo que viene después
 
 ### Objetivo
 
@@ -2259,17 +1803,10 @@ El ciclo de cada funcionalidad:
 4. Anotas el cambio en `CHANGELOG.md` y, si aplica, en el README.
 5. Ejecutas las comprobaciones, haces el commit y abres el pull request.
 
-Los documentos se añaden cuando hacen falta y se enlazan en la tabla del README:
+Los documentos que se añaden cuando el proyecto crece, como `docs/architecture.md`,
+están en el paso 12 de [/mydocs](/secrets/mydocs).
 
-| Documento              | Créalo cuando                                           |
-| ---------------------- | ------------------------------------------------------- |
-| `docs/architecture.md` | Haya más de tres funcionalidades o una decisión difícil |
-| `docs/installation.md` | Instalar pida más de cinco pasos o servicios externos   |
-| `docs/security.md`     | Haya cuentas, pagos o datos personales                  |
-| `docs/performance.md`  | Midas algo y quieras compararlo después                 |
-| Páginas legales        | Se recojan datos: privacidad, términos y cookies        |
-
-## 21. Estructura final recomendada
+## 19. Estructura final recomendada
 
 Esta estructura permite comprobar visualmente que cada archivo creado durante
 la receta quedó en el lugar correcto:
@@ -2300,7 +1837,6 @@ mi-proyecto/
 │   │   └── logo.png
 │   ├── apple-touch-icon.png
 │   ├── icon.svg
-│   ├── manifest.webmanifest
 │   └── opengraph-image.png
 ├── scripts/
 │   └── icons.mjs
@@ -2318,11 +1854,14 @@ mi-proyecto/
 │   │   └── seo.ts
 │   ├── pages/
 │   │   ├── index.astro
+│   │   ├── manifest.webmanifest.ts
 │   │   ├── robots.txt.ts
 │   │   └── sitemap.xml.ts
 │   └── styles/
 │       └── global.css
 ├── specs/
+├── .editorconfig
+├── .gitignore
 ├── .prettierignore
 ├── .prettierrc
 ├── CHANGELOG.md
@@ -2348,7 +1887,7 @@ Si instalaste el adaptador de Vercel, también aparecerán su dependencia en
 `package.json` y su registro en `astro.config.mjs`; no necesita una carpeta
 adicional dentro de `src/`.
 
-## 22. Verificar el proyecto
+## 20. Verificar el proyecto
 
 Ejecuta las comprobaciones en el mismo orden que el CI del paso 3, para que un
 fallo local sea exactamente el mismo fallo que verías en el pull request:
@@ -2381,17 +1920,13 @@ de una página confirma title, description, canonical, lang, Open Graph y JSON-L
 - [ ] ESLint corre sobre archivos .astro y .ts sin errores.
 - [ ] pnpm-lock.yaml quedó regenerado (`pnpm install`) tras cualquier cambio de versión en package.json.
 - [ ] El workflow de GitHub Actions corre check, eslint, prettier:check y build.
-- [ ] Los archivos del repositorio explican cómo instalar, contribuir y reportar.
 - [ ] `/spec` y `/spec-impl` aparecen en el agente, existe `specs/` y `.prettierignore` excluye las skills.
 - [ ] SITE obtiene el dominio desde `import.meta.env.SITE` y no incluye secretos.
 - [ ] BaseHead, JSON-LD, manifest, robots y sitemap usan SITE.
 - [ ] La estructura final coincide con las rutas realmente creadas.
 - [ ] Las acciones del CI están fijadas por SHA y `dependabot.yml` las actualiza.
-- [ ] `PRODUCT.md` describe usuarios y propósito reales; `DESIGN.md` recoge lo ya decidido.
 - [ ] Todos los iconos salen de `public/icon.svg` con `node scripts/icons.mjs`.
-- [ ] `docs/img/README.md` guarda los ajustes de PostSpark.
-- [ ] `LICENSE` tiene el año y el titular correctos.
-- [ ] El README empieza por el logo, sigue el orden del paso 18 y termina con la firma.
+- [ ] La documentación pasa el checklist de [/mydocs](/secrets/mydocs).
 - [ ] No queda ningún `mi-proyecto` ni `My Project` sin reemplazar.
 - [ ] pnpm check, pnpm eslint, pnpm prettier:check y pnpm build terminan sin errores.
 
