@@ -10,6 +10,12 @@ El formato sigue [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y l
 
 ### Añadido
 
+- **Guía privada `/myapp`**: 19 pasos para iniciar una app de escritorio en Rust
+  (GPUI) o móvil con Expo, con `SITE`, CI, iconos, README y versiones
+  descargables.
+- **Siete pasos nuevos en `/myastro` y `/mynext`**: impeccable con `PRODUCT.md` y
+  `DESIGN.md`, logo e iconos, previsualización con PostSpark, LICENSE y archivos
+  de comunidad, README, Dependabot y cómo seguir creciendo.
 - **18 entradas nuevas**.
   - **Recursos**: Algo Lab (Aprendizaje), Jellykit (Herramientas de
     desarrollo), Button Sounds (Animaciones), AWS Amplify (Servicios con
@@ -27,6 +33,8 @@ El formato sigue [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y l
 
 ### Cambiado
 
+- El CI de `/myastro` y `/mynext` usa Node 26, permisos de solo lectura y acciones
+  fijadas por SHA.
 - README con la estructura común de todos los proyectos: logo, insignias, enlaces, qué es, stack, instalación, documentación, apoyo, licencia y autor.
 - CI con las acciones fijadas por SHA; plantillas de issues y de PR.
 - Dependencias a su última versión exacta. TypeScript sigue en 6.0 porque `typescript-eslint` aún no admite la 7.

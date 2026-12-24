@@ -1,6 +1,6 @@
 ---
 title: Configuración inicial de Next.js
-description: Paso a paso privado para iniciar un proyecto Next.js con Tailwind CSS, configuración base, GitHub Actions, Prettier, ESLint, SITE, SEO y archivos de repositorio.
+description: Paso a paso privado para iniciar un proyecto Next.js y mantener siempre la misma estructura, desde la configuración, el CI y el SEO hasta los iconos, la licencia, el README y lo que se documenta después.
 tags:
   [
     nextjs,
@@ -25,11 +25,13 @@ technologies:
   - general/config/site-config-global
   - seo/nextjs/nextjs-seo-completo
   - skills/ia-skills/skill-fernando-skills
+  - skills/ia-skills/skill-impeccable
+  - git/repository-management/repository-licenses
 warnings:
   - "Esta entrada es privada y solo se abre mediante el comando /mynext en la terminal de búsqueda."
   - "Reemplaza los nombres, dominios y datos de Acme antes de publicar."
 whenToUse: Ejecuta /mynext en la terminal interna cuando quieras iniciar un proyecto Next.js con esta configuración.
-updatedAt: 2026-10-12
+updatedAt: 2026-12-24
 ---
 
 ## Antes de comenzar
@@ -42,6 +44,17 @@ SEO que consume la variable `SITE`.
 Los comandos de instalación y creación aparecen en un único bloque con tabs
 para pnpm, Bun y npm. Elige un gestor al comenzar y conserva solamente su
 lockfile durante todo el proyecto.
+
+El recorrido tiene tres tramos:
+
+| Pasos | Qué se consigue |
+| ----- | --------------- |
+| 1 a 16 | Proyecto configurado, con CI, `SITE` y SEO |
+| 17 a 23 | Skills, identidad visual, licencia, README y actualizaciones |
+| 24 a 26 | Cómo seguir creciendo y comprobación final |
+
+Es una guía para un proyecto que empieza: crea lo básico y explica qué se añade
+después y cuándo. No rellenes una sección con contenido inventado.
 
 ## 1. Crear el proyecto Next.js
 
@@ -158,6 +171,13 @@ on:
   pull_request:
     branches: [main]
 
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   quality:
     runs-on: ubuntu-latest
@@ -168,13 +188,13 @@ jobs:
         task: [check, eslint, "prettier:check"]
 
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
-      - uses: pnpm/action-setup@v4
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
 
-      - uses: actions/setup-node@v5
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
-          node-version: 22
+          node-version: 26
           check-latest: true
           cache: pnpm
 
@@ -190,13 +210,13 @@ jobs:
       NEXT_PUBLIC_SITE_URL: https://example.com
 
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
-      - uses: pnpm/action-setup@v4
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
 
-      - uses: actions/setup-node@v5
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
-          node-version: 22
+          node-version: 26
           check-latest: true
           cache: pnpm
 
@@ -212,21 +232,29 @@ jobs:
 | `needs: quality`          | `build` espera a que los tres terminen en verde; si uno falla, se salta                                                                 |
 | `pnpm ${{ matrix.task }}` | El nombre del script sale de la matriz — agregar una verificación es agregar un elemento a la lista                                     |
 
+`permissions: contents: read` deja al workflow sin permiso de escritura: ningún
+job lo necesita. `concurrency` cancela la ejecución anterior cuando llega otro
+push a la misma rama.
+
+Las acciones van fijadas por el SHA del commit, con la versión en un comentario.
+Una etiqueta como `@v7` puede moverse a otro código; un SHA no. No hay que
+actualizarlas a mano: lo hace Dependabot (paso 23).
+
 `--frozen-lockfile` hace fallar el job si el lockfile no coincide con
 `package.json`, en vez de resolver versiones nuevas silenciosamente en CI —
 por eso cualquier cambio de versión en `package.json` necesita un `pnpm
 install` local antes de commitear, para que `pnpm-lock.yaml` quede
 sincronizado.
 
-`pnpm/action-setup@v4` no lleva `with: version` — sin ese input, la action lee
+`pnpm/action-setup` no lleva `with: version` — sin ese input, la action lee
 la versión directamente de `packageManager` en `package.json` (paso 2). Fijarla
 en los dos lugares a la vez es la causa típica de `ERR_PNPM_BAD_PM_VERSION`
 en cuanto se desincronizan.
 
 `check-latest: true` obliga a `setup-node` a resolver el último parche de
-Node 22 en vez de usar el que trae precargado la imagen de `ubuntu-latest`, que
+Node 26 en vez de usar el que trae precargado la imagen de `ubuntu-latest`, que
 puede ir semanas por detrás. Sin él, en cuanto Astro o Next suben su mínimo
-(p. ej. `>=22.23.4`) el CI falla con `Node.js v22.x.y is not supported` aunque
+(p. ej. `>=26.13.0`) el CI falla con `Node.js v26.x.y is not supported` aunque
 en local todo funcione. Mantén `engines.node` alineado con ese mínimo.
 
 `"prettier:check"` va entre comillas porque los dos puntos sin comillas son
@@ -1354,6 +1382,9 @@ archivos de comunidad se agregan cuando exista una persona responsable de
 mantenerlos. Nunca guardes tokens reales en ejemplos,
 Issues, logs de CI o capturas de pantalla.
 
+Este paso solo enumera los archivos. El texto de cada uno está más abajo:
+`LICENSE` y los de comunidad en el paso 21, y el README en el paso 22.
+
 ## 17. Instalar las skills de Fernando (fernando-skills)
 
 ### Objetivo
@@ -1416,7 +1447,720 @@ Revisa el diff antes del commit: es contenido de terceros que entra al
 repositorio y que el agente obedecerá. Para actualizarlas usa
 `npx skills update`; para quitarlas, `npx skills@latest remove Klerith/fernando-skills`.
 
-## 18. Estructura final recomendada
+## 18. Instalar impeccable y definir producto y diseño
+
+### Objetivo
+
+Dejar escritos quién usa el proyecto, para qué y cómo se ve, antes de construir
+la primera pantalla. [Impeccable](/skills/ia-skills/skill-impeccable) es la
+skill de diseño; `PRODUCT.md` y `DESIGN.md` son los dos archivos que lee antes de
+cada cambio.
+
+Desde la raíz del proyecto:
+
+```bash
+npx impeccable install --project
+```
+
+Reinicia el agente y, dentro de él, crea el contexto del producto:
+
+```text
+/impeccable init
+```
+
+`init` hace preguntas y escribe `PRODUCT.md`. Si prefieres empezarlo a mano,
+esta es la base:
+
+```markdown title="PRODUCT.md"
+# Product
+
+## Platform
+
+<!-- web -->
+
+## Users
+
+- **Primary:** who uses it, where and to do what.
+
+## Product Purpose
+
+What it does and how you know it worked, in two or three sentences.
+
+## Positioning
+
+- What makes it different. Only facts, no promises.
+
+## Voice
+
+- How it speaks to the user. Words it uses and words it avoids.
+
+## Out of scope
+
+- What it will not do, so nobody builds it by accident.
+```
+
+`DESIGN.md` se escribe en dos momentos:
+
+| Cuándo                        | Qué contiene                                                             |
+| ----------------------------- | ------------------------------------------------------------------------ |
+| Ahora                         | Solo lo decidido: colores de marca, tipografía y tono visual             |
+| Con las primeras pantallas    | `/impeccable document` lo completa a partir de los estilos ya construidos |
+
+```markdown title="DESIGN.md"
+# Design
+
+## Direction
+
+One sentence: how it should feel and what it must not look like.
+
+## Colors
+
+| Token        | Value | Use                |
+| ------------ | ----- | ------------------ |
+| `brand`      |       | Logo, main actions |
+| `background` |       | Base surface       |
+| `foreground` |       | Text               |
+
+## Typography
+
+- Headings:
+- Body:
+
+## Components
+
+<!-- Completed by /impeccable document once they exist. -->
+```
+
+El orden de uso durante el desarrollo:
+
+| Momento                 | Comando                                |
+| ----------------------- | -------------------------------------- |
+| Antes de una pantalla   | `/impeccable shape <pantalla>`         |
+| Pantalla terminada      | `/impeccable critique <pantalla>`      |
+| Antes de publicar       | `/impeccable audit` y `/impeccable polish` |
+| Actualizar la skill     | `npx impeccable update`                |
+
+`npx impeccable detect src/` revisa la interfaz sin gastar tokens y devuelve un
+código distinto de cero si encuentra algo, así que también sirve en CI cuando el
+proyecto ya tenga pantallas.
+
+Versiona `PRODUCT.md`, `DESIGN.md` y `.impeccable/config.json`. No versiones
+`.impeccable/config.local.json`, que es de cada equipo. Añade la carpeta a las
+exclusiones de Prettier si el proyecto lo usa:
+
+```text title=".prettierignore (añadir)"
+.impeccable
+```
+
+Revisa el diff antes del commit: el instalador también registra un hook que se
+ejecuta cuando el agente edita la interfaz.
+
+## 19. Crear el logo y los iconos
+
+### Objetivo
+
+Tener un único original y generar el resto a partir de él. Así un cambio de logo
+no deja versiones viejas repartidas por el proyecto.
+
+El original es `public/icon.svg`: cuadrado, con el dibujo centrado y un margen
+cercano al 10 % por lado. Debe reconocerse a 16 px, así que evita texto y trazos
+finos. Si aún no hay logo, usa las iniciales sobre el color de marca y cámbialo
+después.
+
+```bash
+pnpm add -D sharp
+```
+
+```js title="scripts/icons.mjs"
+// Genera los iconos PNG a partir de public/icon.svg.
+// Uso: node scripts/icons.mjs
+import { mkdir, writeFile } from "node:fs/promises"
+import path from "node:path"
+import sharp from "sharp"
+
+const SOURCE = "public/icon.svg"
+
+const ICONS = [
+  { file: "public/brand/logo.png", size: 512 },
+  { file: "public/apple-touch-icon.png", size: 180 },
+  { file: "public/icons/icon-192.png", size: 192 },
+  { file: "public/icons/icon-512.png", size: 512 }
+]
+
+for (const { file, size } of ICONS) {
+  await mkdir(path.dirname(file), { recursive: true })
+  await sharp(SOURCE, { density: 300 }).resize(size, size).png().toFile(file)
+}
+
+// favicon.ico: un PNG de 48 px dentro del contenedor ICO.
+const png = await sharp(SOURCE, { density: 300 }).resize(48, 48).png().toBuffer()
+const header = Buffer.alloc(22)
+header.writeUInt16LE(1, 2) // tipo: icono
+header.writeUInt16LE(1, 4) // una imagen
+header.writeUInt8(48, 6) // ancho
+header.writeUInt8(48, 7) // alto
+header.writeUInt16LE(1, 10) // planos
+header.writeUInt16LE(32, 12) // bits por píxel
+header.writeUInt32LE(png.length, 14)
+header.writeUInt32LE(22, 18) // dónde empieza el PNG
+await writeFile("src/app/favicon.ico", Buffer.concat([header, png]))
+```
+
+```bash
+node scripts/icons.mjs
+```
+
+| Archivo | Dónde se usa |
+| ------- | ------------ |
+| `public/icon.svg`                    | Original vectorial                        |
+| `public/brand/logo.png`              | README y JSON-LD                          |
+| `public/apple-touch-icon.png`        | Icono al guardar la web en iOS            |
+| `public/icons/icon-192.png` y `-512` | Manifest (paso 12)                        |
+| `src/app/favicon.ico`                | Pestaña del navegador                     |
+
+El script reemplaza el `favicon.ico` que trae `create-next-app`.
+
+La imagen social (`src/app/opengraph-image.png`, 1200 × 630) no sale del script: se hace
+en el paso 20 junto con la previsualización.
+
+Para los iconos de la interfaz elige una sola librería y no mezcles estilos.
+[Lucide](https://lucide.dev) cubre casi todo:
+
+```bash
+pnpm add lucide-react
+```
+
+Los logos de otras marcas van como SVG propios en `src/components/icons/`, con su
+nombre accesible cuando no los acompaña un texto.
+
+## 20. Preparar la imagen de previsualización con PostSpark
+
+### Objetivo
+
+Decidir ahora cómo se harán las capturas para que todas compartan el mismo
+aspecto. En un proyecto recién creado todavía no hay nada que enseñar: deja la
+carpeta y las reglas listas, y haz la imagen cuando exista la primera pantalla
+terminada.
+
+[PostSpark](https://postspark.app) es un editor web que coloca una captura sobre
+un fondo, con marco de navegador o de dispositivo, y exporta en PNG, JPG o MP4.
+
+1. Abre el proyecto en `http://localhost:3000` con datos de ejemplo. Nunca con datos reales, correos o
+   claves a la vista.
+2. Captura la ventana a 2x para que el texto se lea en pantallas de alta densidad.
+3. En PostSpark elige un marco de navegador.
+4. Usa como fondo el color de marca de `DESIGN.md`.
+5. Exporta en PNG y guarda cada imagen en su sitio:
+
+| Imagen                | Tamaño                  | Dónde va                          |
+| --------------------- | ----------------------- | --------------------------------- |
+| Previsualización      | 1760 px de ancho        | `docs/img/preview.png`            |
+| Tarjeta para redes    | 1200 × 630              | `src/app/opengraph-image.png` |
+
+El README muestra la previsualización a 880 px, la mitad de su ancho real, y por
+eso se ve nítida. Procura que cada PNG pese menos de 1 MB.
+
+Anota los ajustes elegidos para repetirlos en la siguiente captura:
+
+```markdown title="docs/img/README.md"
+# Project images
+
+Made with [PostSpark](https://postspark.app). Keep the same settings in all of them.
+
+| Setting    | Value |
+| ---------- | ----- |
+| Background |       |
+| Frame      |       |
+| Padding    |       |
+| Shadow     |       |
+
+Retake them when the interface changes. Sample data only.
+```
+
+Si más adelante un vídeo explica mejor el proyecto, expórtalo en MP4, arrástralo
+al editor del README en GitHub y deja la URL que genera sola en una línea: GitHub
+la convierte en un reproductor.
+
+## 21. Escribir LICENSE y los archivos de comunidad
+
+### Objetivo
+
+Rellenar los archivos que el paso 16 solo enumeró. Todos los proyectos usan
+los mismos textos: cambia `mi-proyecto` y el nombre visible, y deja el resto.
+
+Van en inglés, igual que el README, para que cualquiera pueda contribuir.
+
+### Licencia
+
+MIT es la opción por defecto. Si el proyecto parte de otro o necesita más
+restricciones, compara antes en
+[licencias de software](/git/repository-management/repository-licenses): un fork
+de un proyecto GPL conserva la GPL.
+
+```text title="LICENSE"
+MIT License
+
+Copyright (c) 2026 Angel De La Torre
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+```
+
+Actualiza el año. En los productos de Verlun el titular es
+`Verlun (https://verlun.com)`.
+
+### Historial de cambios
+
+```markdown title="CHANGELOG.md"
+# Changelog
+
+All notable changes to this project will be documented in this file.
+
+The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
+and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+
+## [Unreleased]
+
+### Added
+
+- Project foundation: configuration, CI and documentation.
+```
+
+Cada cambio visible se anota en `Unreleased` dentro del mismo commit. Al publicar,
+ese bloque pasa a llamarse `[X.Y.Z] — AAAA-MM-DD` y se abre uno nuevo.
+
+### Contribuir
+
+```markdown title="CONTRIBUTING.md"
+# Contributing to My Project
+
+Thanks for your interest in contributing to this project!
+
+## Ways to contribute
+
+- **Report a bug:** use the
+  [Bug report](https://github.com/iangeldm/mi-proyecto/issues/new/choose) template
+  with the steps to reproduce it. Never include keys, passwords or personal data.
+- **Suggest an improvement:** use the Feature request template and explain what
+  problem it solves.
+- **Report a vulnerability:** not in a public issue, follow [SECURITY.md](SECURITY.md).
+
+## Contribute code
+
+1. Fork the repository and clone your fork.
+2. Create a branch: `git checkout -b feat/my-feature`.
+3. Make your changes.
+4. Run `pnpm check`, `pnpm eslint`, `pnpm prettier:check`, `pnpm build`.
+5. Commit following the structure below.
+6. Open a pull request against `main`.
+
+The requirements and installation steps are in the
+[README](README.md#getting-started).
+
+## Commit structure
+
+`type(scope): description`
+
+| Type       | Use                                 |
+| ---------- | ----------------------------------- |
+| `feat`     | New feature                         |
+| `fix`      | Bug fix                             |
+| `docs`     | Documentation                       |
+| `style`    | Formatting or visual changes        |
+| `refactor` | Same behavior, different code       |
+| `perf`     | Performance improvement             |
+| `test`     | Tests                               |
+| `chore`    | Dependencies, configuration, CI     |
+```
+
+### Seguridad
+
+```markdown title="SECURITY.md"
+# Security Policy
+
+## Supported versions
+
+Only the latest version, on the `main` branch, receives security fixes.
+
+## Reporting a vulnerability
+
+**Please do not open a public issue to report vulnerabilities.** Use GitHub's
+private channel:
+[Report a vulnerability](https://github.com/iangeldm/mi-proyecto/security/advisories/new).
+
+Include the type of vulnerability, where it is, the steps to reproduce it and its
+estimated impact. You will get a first answer as soon as possible, and credit for
+the report if you want it.
+```
+
+### Plantillas de GitHub
+
+```yaml title=".github/ISSUE_TEMPLATE/bug_report.yml"
+name: Bug report
+description: Something doesn't work as it should
+title: "fix: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: "Thanks for reporting. **Don't include keys, tokens or personal data.**"
+  - type: textarea
+    id: description
+    attributes:
+      label: Description
+      description: What happens and what you expected to happen.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Environment
+      placeholder: "Windows 11, Chrome 140"
+```
+
+```yaml title=".github/ISSUE_TEMPLATE/feature_request.yml"
+name: Feature request
+description: Propose an improvement or a new feature
+title: "feat: "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem
+      description: What problem it solves or what need it covers.
+    validations:
+      required: true
+  - type: textarea
+    id: solution
+    attributes:
+      label: Proposed solution
+    validations:
+      required: true
+```
+
+```yaml title=".github/ISSUE_TEMPLATE/config.yml"
+blank_issues_enabled: false
+contact_links:
+  - name: Report a vulnerability
+    url: https://github.com/iangeldm/mi-proyecto/security/advisories/new
+    about: Report security problems privately.
+```
+
+```markdown title=".github/PULL_REQUEST_TEMPLATE.md"
+## What changes
+
+<!-- Short summary of the changes and their motivation. -->
+
+Closes #
+
+## Checklist
+
+- [ ] `pnpm check`, `pnpm eslint`, `pnpm prettier:check`, `pnpm build` pass
+- [ ] No secrets or real data in the code
+- [ ] `CHANGELOG.md` and documentation updated (if applicable)
+
+## Screenshots
+
+<!-- If there are visual changes. -->
+```
+
+```yaml title=".github/FUNDING.yml"
+buy_me_a_coffee: iangeldm
+```
+
+El enlace de `SECURITY.md` solo funciona si el repositorio acepta reportes
+privados. Actívalo una vez, junto con la descripción y los temas:
+
+```bash
+gh api -X PUT repos/iangeldm/mi-proyecto/private-vulnerability-reporting
+gh repo edit iangeldm/mi-proyecto --description "Short description" --add-topic typescript
+```
+
+Los reportes privados solo están disponibles en repositorios públicos.
+
+## 22. Escribir el README
+
+### Objetivo
+
+Que todos los repositorios se lean igual. El orden no cambia de un proyecto a
+otro; solo cambia el contenido.
+
+| Orden | Sección                 | Qué va                                                              |
+| ----- | ----------------------- | ------------------------------------------------------------------- |
+| 1     | Logo                    | Centrado, 112 × 112, lo primero que se ve                           |
+| 2     | Nombre y frase          | Una frase que diga qué es, sin adjetivos vacíos                     |
+| 3     | Insignias               | CI, versión, tecnologías principales, licencia y Buy Me a Coffee    |
+| 4     | Enlaces                 | Los sitios a los que la gente quiere ir                             |
+| 5     | Imagen                  | La previsualización del paso 20, después de los enlaces            |
+| 6     | What it is              | Dos o tres frases y una lista corta                                 |
+| 7     | Secciones propias       | Solo si aportan: Features, Performance                              |
+| 8     | Stack                   | Con qué está hecho y por qué                                        |
+| 9     | Getting started         | Requisitos, instalación y comandos                                  |
+| 10    | Documentation           | Tabla con cada documento                                            |
+| 11    | Roadmap                 | Hecho y pendiente                                                   |
+| 12    | Support, License, Author | Siempre iguales                                                    |
+| 13    | Cierre                  | La firma, sin cambiar una palabra                                   |
+
+````markdown title="README.md"
+<div align="center">
+
+<img src="public/brand/logo.png" width="112" height="112" alt="My Project logo">
+
+# My Project
+
+### One sentence that says what it is and who it is for
+
+[![CI](https://github.com/iangeldm/mi-proyecto/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/iangeldm/mi-proyecto/actions/workflows/ci.yml)
+[![Version](https://img.shields.io/badge/version-0.1.0-10B981)](CHANGELOG.md)
+[![Next.js](https://img.shields.io/badge/Next.js-000000?logo=nextdotjs&logoColor=white)](https://nextjs.org/)
+[![React](https://img.shields.io/badge/React-61DAFB?logo=react&logoColor=black)](https://react.dev/)
+[![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-4-38B2AC?logo=tailwindcss&logoColor=white)](https://tailwindcss.com/)
+[![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
+[![License](https://img.shields.io/badge/license-MIT-000000)](LICENSE)
+[![Buy Me a Coffee](https://img.shields.io/badge/Buy%20Me%20a%20Coffee-iangeldm-FFDD00?logo=buy-me-a-coffee&logoColor=black)](https://buymeacoffee.com/iangeldm)
+
+[**Open the site**](https://example.com) &nbsp;•&nbsp;
+[**Changelog**](CHANGELOG.md) &nbsp;•&nbsp;
+[**Contributing**](CONTRIBUTING.md) &nbsp;•&nbsp;
+[**Support**](#support-the-project)
+
+<!-- Uncomment it when docs/img/preview.png exists.
+<img src="docs/img/preview.png" width="880" alt="Describe what the image shows">
+-->
+
+</div>
+
+---
+
+## What it is
+
+Two or three sentences: what it does, for whom and what makes it different.
+
+- **First feature:** what the user gets.
+- **Second feature:** what the user gets.
+
+## Stack
+
+Built with [Next.js](https://nextjs.org/) (App Router), [React](https://react.dev/) and
+[TypeScript](https://www.typescriptlang.org/), styled with
+[Tailwind CSS](https://tailwindcss.com/) 4.
+
+## Getting started
+
+Requirements:
+
+- **Node.js** ≥ 26.13.0
+- **pnpm** (the version pinned in `packageManager`)
+
+```bash
+git clone https://github.com/iangeldm/mi-proyecto.git
+cd mi-proyecto
+cp .env.example .env.local
+pnpm install
+pnpm dev
+```
+
+The project runs at `http://localhost:3000`.
+
+| Command               | What it does                    |
+| --------------------- | ------------------------------- |
+| `pnpm dev`            | Development server              |
+| `pnpm build`          | Production build                |
+| `pnpm preview`        | Serves the build locally        |
+| `pnpm check`          | Type checking                   |
+| `pnpm eslint`         | Lint the whole project          |
+| `pnpm prettier`       | Format the code                 |
+| `pnpm prettier:check` | Check the format without changes |
+
+## Documentation
+
+| Document                             | Contents                                    |
+| ------------------------------------ | ------------------------------------------- |
+| [`PRODUCT.md`](PRODUCT.md)           | Users, purpose and voice                    |
+| [`DESIGN.md`](DESIGN.md)             | Visual system                               |
+| [`CHANGELOG.md`](CHANGELOG.md)       | Version history                             |
+| [`CONTRIBUTING.md`](CONTRIBUTING.md) | How to contribute                           |
+| [`SECURITY.md`](SECURITY.md)         | Supported versions and how to report a flaw |
+
+## Roadmap
+
+- [x] Project foundation: configuration, CI and documentation
+- [ ] First screen
+
+## Support the project
+
+If My Project helps you, you can buy me a coffee or give the repo a star ⭐.
+
+[![Buy Me a Coffee](https://img.shields.io/badge/Buy%20Me%20a%20Coffee-Support%20My%20Project-FFDD00?style=for-the-badge&logo=buy-me-a-coffee&logoColor=black)](https://buymeacoffee.com/iangeldm)
+
+## License
+
+Code released under the [MIT](LICENSE) license. You can use, copy, modify and
+distribute it for anything you like, on one condition: keep the copyright notice.
+
+## Author
+
+**Angel De La Torre**
+
+- GitHub: [@iangeldm](https://github.com/iangeldm)
+- LinkedIn: [@iangeldm](https://www.linkedin.com/in/iangeldm)
+- X: [@iangeldm](https://x.com/iangeldm)
+- Website: [angeldm.dev](https://angeldm.dev)
+
+---
+
+<div align="center">
+
+If anything in this repo helped you, leave a star ⭐
+
+A project by [Angel DM](https://angeldm.dev)
+
+</div>
+````
+
+Reglas para mantenerlo:
+
+- Describe solo lo que ya existe. Lo que falta va en Roadmap.
+- Borra una sección antes que dejarla vacía.
+- Un documento entra en la tabla cuando se crea, no antes.
+- La insignia de versión coincide con el número real del proyecto.
+
+### Si el proyecto es de Verlun
+
+Copia `verlun-signature-dark.svg` y `verlun-signature-light.svg` desde
+`tesoro-app/public/brand` y añade la firma al final del cierre, después de
+"A project by":
+
+```html title="README.md (cierre)"
+<a href="https://verlun.com">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/img/verlun-signature-dark.svg">
+    <img src="docs/img/verlun-signature-light.svg" width="136" height="48" alt="Developed by Verlun">
+  </picture>
+</a>
+```
+
+En el pie de la web va a la izquierda, debajo del logo del producto y por encima
+del copyright. `LICENSE`, privacidad y contacto quedan a nombre de Verlun.
+
+## 23. Mantener el CI y las dependencias al día
+
+### Objetivo
+
+Que las actualizaciones lleguen solas y pasen por el CI del paso 3 antes de
+entrar. Dependabot abre un pull request por grupo; tú solo revisas y fusionas.
+
+```yaml title=".github/dependabot.yml"
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+    # Una semana de espera: un paquete comprometido suele retirarse antes.
+    cooldown:
+      default-days: 7
+    groups:
+      next:
+        patterns: ["next", "eslint-config-next", "react", "react-dom", "@types/react*"]
+      tooling:
+        patterns: ["eslint*", "prettier*", "@trivago/*", "typescript*"]
+    commit-message:
+      prefix: chore
+      include: scope
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    commit-message:
+      prefix: chore
+      include: scope
+```
+
+El segundo bloque es el que actualiza las acciones fijadas por SHA: cambia el
+hash y el comentario con la versión a la vez.
+
+Cuando el proyecto crezca, amplía el CI en este orden:
+
+| Cuándo                               | Qué añadir                                                       |
+| ------------------------------------ | ---------------------------------------------------------------- |
+| Hay lógica que probar                | Script `test` y `test` en la matriz de `quality`                 |
+| Hay dependencias en producción       | Un paso `pnpm audit --prod --audit-level high`                   |
+| Hay un flujo crítico (login, pago)   | Un job aparte de extremo a extremo con Playwright                |
+| Hay base de datos                    | Un servicio local en el runner; nunca la base de producción      |
+
+Protege `main` cuando el CI esté en verde por primera vez: en **Settings →
+Rules**, exige que pasen `quality` y `build`. Más detalle en
+[reglas y seguridad del repositorio](/git/repository-management/repository-rules-security).
+
+## 24. Construir y documentar lo que viene después
+
+### Objetivo
+
+Saber dónde va cada cosa nueva sin tener que decidirlo cada vez. Nada de esto se
+crea vacío: cada carpeta y cada documento aparece cuando tiene contenido.
+
+Cada funcionalidad vive en su propia carpeta dentro de `src/features/`:
+
+```text
+src/features/
+└── contact/
+    ├── components/
+    │   └── ContactForm.tsx
+    ├── actions/
+    ├── schema.ts
+    └── types.ts
+```
+
+| Va en                | Qué                                                             |
+| -------------------- | --------------------------------------------------------------- |
+| `src/features/<x>/`  | Todo lo que solo usa esa funcionalidad                          |
+| `src/components/`    | Lo que usan dos o más funcionalidades                           |
+| `src/config/site.ts` | Nombre, enlaces, contacto y SEO; nunca repetidos en un componente |
+| `src/libs/`          | Lógica sin interfaz                                             |
+
+El ciclo de cada funcionalidad:
+
+1. `/spec` escribe el documento en `specs/NN-slug.md` y lo apruebas.
+2. `/spec-impl` la implementa por pasos.
+3. `/impeccable critique` revisa la pantalla.
+4. Anotas el cambio en `CHANGELOG.md` y, si aplica, en el README.
+5. Ejecutas las comprobaciones, haces el commit y abres el pull request.
+
+Los documentos se añaden cuando hacen falta y se enlazan en la tabla del README:
+
+| Documento              | Créalo cuando                                           |
+| ---------------------- | ------------------------------------------------------- |
+| `docs/architecture.md` | Haya más de tres funcionalidades o una decisión difícil |
+| `docs/installation.md` | Instalar pida más de cinco pasos o servicios externos   |
+| `docs/security.md`     | Haya cuentas, pagos o datos personales                  |
+| `docs/performance.md`  | Midas algo y quieras compararlo después                 |
+| Páginas legales        | Se recojan datos: privacidad, términos y cookies        |
+
+## 25. Estructura final recomendada
 
 ```text
 mi-proyecto/
@@ -1427,15 +2171,31 @@ mi-proyecto/
 ├── .claude/
 │   └── skills/
 ├── .github/
-│   └── workflows/
-│       └── ci.yml
+│   ├── ISSUE_TEMPLATE/
+│   ├── workflows/
+│   │   └── ci.yml
+│   ├── FUNDING.yml
+│   ├── PULL_REQUEST_TEMPLATE.md
+│   └── dependabot.yml
+├── .impeccable/
+│   └── config.json
+├── docs/
+│   └── img/
+│       ├── README.md
+│       └── preview.png
 ├── public/
 │   ├── brand/
-│   └── icons/
+│   ├── icons/
+│   ├── apple-touch-icon.png
+│   └── icon.svg
+├── scripts/
+│   └── icons.mjs
 ├── src/
 │   ├── app/
+│   │   ├── favicon.ico
 │   │   ├── layout.tsx
 │   │   ├── manifest.ts
+│   │   ├── opengraph-image.png
 │   │   ├── page.tsx
 │   │   ├── robots.ts
 │   │   └── sitemap.ts
@@ -1443,6 +2203,7 @@ mi-proyecto/
 │   │   └── seo/JsonLd.tsx
 │   ├── config/
 │   │   └── site.ts
+│   ├── features/
 │   └── libs/
 │       └── seo.ts
 ├── specs/
@@ -1450,6 +2211,13 @@ mi-proyecto/
 ├── .env.local
 ├── .prettierignore
 ├── .prettierrc
+├── CHANGELOG.md
+├── CONTRIBUTING.md
+├── DESIGN.md
+├── LICENSE
+├── PRODUCT.md
+├── README.md
+├── SECURITY.md
 ├── eslint.config.mjs
 ├── next.config.ts
 ├── package.json
@@ -1458,10 +2226,10 @@ mi-proyecto/
 ```
 
 Coloca componentes compartidos en `src/components`, acceso a datos y helpers en
-`src/lib`, y decisiones de identidad en `src/config`. Las carpetas internas de
+`src/libs`, y decisiones de identidad en `src/config`. Las carpetas internas de
 una ruta pueden vivir junto a esa ruta cuando no se reutilizan fuera de ella.
 
-## 19. Verificar el proyecto
+## 26. Verificar el proyecto
 
 Ejecuta las comprobaciones en el mismo orden que el CI del paso 3, para que un
 fallo local sea exactamente el mismo fallo que verías en el pull request:
@@ -1499,6 +2267,13 @@ entorno y código que depende accidentalmente del navegador.
 - [ ] Los schemas JSON-LD describen contenido visible y verificable.
 - [ ] Favicon, imagen social, logo e iconos existen en las rutas documentadas.
 - [ ] `/spec` y `/spec-impl` aparecen en el agente, existe `specs/` y `.prettierignore` excluye las skills.
+- [ ] Las acciones del CI están fijadas por SHA y `dependabot.yml` las actualiza.
+- [ ] `PRODUCT.md` describe usuarios y propósito reales; `DESIGN.md` recoge lo ya decidido.
+- [ ] Todos los iconos salen de `public/icon.svg` con `node scripts/icons.mjs`.
+- [ ] `docs/img/README.md` guarda los ajustes de PostSpark.
+- [ ] `LICENSE` tiene el año y el titular correctos.
+- [ ] El README empieza por el logo, sigue el orden del paso 22 y termina con la firma.
+- [ ] No queda ningún `mi-proyecto` ni `My Project` sin reemplazar.
 - [ ] `check`, `eslint`, `prettier:check` y `build` terminan sin errores.
 
 Referencias oficiales: [instalación de Next.js](https://nextjs.org/docs/app/getting-started/installation),
