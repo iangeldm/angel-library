@@ -35,10 +35,10 @@ export const SITE = {
   },
 
   social: {
-    instagram: "https://instagram.com/iangelmanuel",
-    linkedin: "https://linkedin.com/in/iangelmanuel",
-    x: "https://x.com/iangelmanuel",
-    github: "https://github.com/iangelmanuel/angel-library",
+    instagram: "https://instagram.com/iangeldm",
+    linkedin: "https://linkedin.com/in/iangeldm",
+    x: "https://x.com/iangeldm",
+    github: "https://github.com/iangeldm/angel-library",
     tiktok: null as string | null,
     youtube: "https://youtube.com/@iangelmanuel"
   },
@@ -86,8 +86,8 @@ export const SITE = {
     logo: "/icon.webp",
 
     ogType: "website" as "website" | "article",
-    twitterAuthor: "@iangelmanuel",
-    twitterHandle: "@iangelmanuel",
+    twitterAuthor: "@iangeldm",
+    twitterHandle: "@iangeldm",
     twitterCard: "summary" as
       "summary" | "summary_large_image" | "app" | "player",
     noindex: IS_LOCAL,

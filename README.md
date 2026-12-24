@@ -103,9 +103,9 @@ el menú en `src/config/sidebar.ts` — ver [`docs/ARCHITECTURE.md`](docs/ARCHIT
 
 **Angel De La Torre**
 
-- GitHub: [@iangelmanuel](https://github.com/iangelmanuel)
-- LinkedIn: [@iangelmanuel](https://www.linkedin.com/in/iangelmanuel)
-- X: [@iangelmanuel](https://x.com/iangelmanuel)
+- GitHub: [@iangeldm](https://github.com/iangeldm)
+- LinkedIn: [@iangeldm](https://www.linkedin.com/in/iangeldm)
+- X: [@iangeldm](https://x.com/iangeldm)
 - Website: [angeldm.dev](https://angel-website-pi.vercel.app)
 
 ---

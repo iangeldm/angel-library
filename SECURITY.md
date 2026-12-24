@@ -4,7 +4,7 @@ Aunque `angel.library` es principalmente una biblioteca educativa, los reportes 
 
 ## Reportar una vulnerabilidad
 
-No publiques detalles explotables en un Issue abierto. Utiliza la opción **Report a vulnerability** de la pestaña **Security** del repositorio de GitHub o contacta al mantenedor mediante el perfil de [iangelmanuel](https://github.com/iangelmanuel).
+No publiques detalles explotables en un Issue abierto. Utiliza la opción **Report a vulnerability** de la pestaña **Security** del repositorio de GitHub o contacta al mantenedor mediante el perfil de [iangeldm](https://github.com/iangeldm).
 
 Incluye, cuando sea posible:
 

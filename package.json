@@ -6,7 +6,7 @@
   "description": "Biblioteca personal y segundo cerebro técnico para aprender, recordar y reutilizar conocimiento sobre desarrollo de software",
   "license": "MIT",
   "packageManager": "pnpm@12.28.0",
-  "homepage": "https://github.com/iangelmanuel/angel-library",
+  "homepage": "https://github.com/iangeldm/angel-library",
   "keywords": [
     "astro",
     "javascript",
@@ -26,13 +26,13 @@
     "second-brain",
     "spanish"
   ],
-  "author": "iangelmanuel",
+  "author": "iangeldm",
   "repository": {
     "type": "git",
-    "url": "https://github.com/iangelmanuel/angel-library.git"
+    "url": "https://github.com/iangeldm/angel-library.git"
   },
   "bugs": {
-    "url": "https://github.com/iangelmanuel/angel-library/issues"
+    "url": "https://github.com/iangeldm/angel-library/issues"
   },
   "engines": {
     "node": ">=26.13.0",

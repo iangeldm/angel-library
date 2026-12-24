@@ -30,7 +30,7 @@ Dos cosas la separan de un blog o de notas en Notion, confirmadas por el autor:
 - Se consulta desde el editor/terminal, en medio de una tarea de programación, normalmente buscando algo concreto que ya se guardó antes.
 - Contenido escrito y consultado en español latinoamericano.
 - Autoría por archivos: se añade una entrada creando un `.md` en `src/content/docs/<categoría>/<subcategoría>/`. La carpeta decide la categoría; mover el archivo lo recategoriza.
-- El repositorio es público (GitHub, `iangelmanuel/angel-library`); se publica como sitio estático (Vercel, `angel-library.vercel.app`).
+- El repositorio es público (GitHub, `iangeldm/angel-library`); se publica como sitio estático (Vercel, `angel-library.vercel.app`).
 
 ## Capabilities and Constraints
 
@@ -55,7 +55,7 @@ Decisión abierta: el español latinoamericano es la implementación actual, per
 
 ## Brand Commitments
 
-- Nombre: `angel.library`. Autor: Angel DM (`iangelmanuel`).
+- Nombre: `angel.library`. Autor: Angel DM (`iangeldm`).
 - Lema en uso: «Segundo cerebro técnico para desarrollo web.»
 - Redes reales en `SITE.social`: GitHub, LinkedIn, X, Instagram, YouTube. TikTok no existe.
 

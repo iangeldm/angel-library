@@ -671,9 +671,9 @@ export const SITE = {
     description: DESCRIPTION,
     slogan: "Segundo cerebro técnico para desarrollo web.",
     founded: null as number | null,
-    founders: [{ name: "iangelmanuel", role: null as string | null }],
+    founders: [{ name: "iangeldm", role: null as string | null }],
     teams: null as Array<{ name: string; lead: string }> | null,
-    author: "iangelmanuel"
+    author: "iangeldm"
   },
 
   site: {
@@ -714,7 +714,7 @@ export const SITE = {
     instagram: null as string | null,
     linkedin: null as string | null,
     x: null as string | null,
-    github: "https://github.com/iangelmanuel/angel-library",
+    github: "https://github.com/iangeldm/angel-library",
     tiktok: null as string | null,
     youtube: null as string | null
   },
@@ -761,8 +761,8 @@ export const SITE = {
       "SEO"
     ],
 
-    author: "iangelmanuel",
-    creator: "iangelmanuel",
+    author: "iangeldm",
+    creator: "iangeldm",
     publisher: "angel.library",
 
     url: SITE_URL,
