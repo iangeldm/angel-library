@@ -40,7 +40,7 @@ export const SITE = {
     x: "https://x.com/iangeldm",
     github: "https://github.com/iangeldm/angel-library",
     tiktok: null as string | null,
-    youtube: "https://youtube.com/@iangelmanuel"
+    youtube: "https://youtube.com/@iangeldm"
   },
 
   seo: {
