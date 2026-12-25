@@ -24,7 +24,6 @@ technologies:
   - general/typescript/typescript-path-aliases
   - general/config/site-config-global
   - seo/nextjs/nextjs-seo-completo
-  - skills/ia-skills/skill-fernando-skills
   - skills/ia-skills/skill-impeccable
   - git/repository-management/repository-rules-security
 warnings:
@@ -1388,22 +1387,22 @@ Nunca guardes tokens reales en ejemplos, logs de CI, Issues o capturas de pantal
 
 El resto de archivos de la raíz son documentos: se escriben en el paso 20.
 
-## 17. Instalar las skills de Fernando (fernando-skills)
+## 17. Instalar SpecFlow
 
 ### Objetivo
 
-Dejar instaladas en el proyecto las dos skills de desarrollo guiado por specs
-de [fernando-skills](/skills/ia-skills/skill-fernando-skills): `/spec` diseña
-el documento de una funcionalidad haciendo preguntas y `/spec-impl` implementa
-una spec aprobada paso a paso. Va después de los archivos del repositorio
-porque `/spec` lee primero la memoria del proyecto (`CLAUDE.md`, `AGENTS.md`,
+Dejar instaladas en el proyecto las skills de desarrollo guiado por specs
+de [SpecFlow](https://github.com/iangeldm/specflow): `/spec` diseña el documento
+de una funcionalidad haciendo preguntas, `/spec-approved` lo aprueba y
+`/spec-impl` lo implementa paso a paso, con un commit por paso. Va después de
+los archivos del repositorio porque `/spec` lee primero la memoria del proyecto (`CLAUDE.md`, `AGENTS.md`,
 `GEMINI.md` o `README.md`, el primero que exista); con la base terminada y el
 README escrito, la primera spec ya parte del contexto real del proyecto.
 
 Desde la raíz del proyecto:
 
 ```bash
-npx skills@latest add Klerith/fernando-skills
+npx skills@latest add iangeldm/specflow --skill '*'
 ```
 
 El asistente pregunta en qué agentes instalarlas y si enlazarlas o copiarlas.
@@ -1411,7 +1410,7 @@ Con el alcance por defecto (proyecto) quedan así:
 
 | Ruta               | Qué contiene                                                    |
 | ------------------ | --------------------------------------------------------------- |
-| `.agents/skills/`  | Copia canónica de `spec/` y `spec-impl/` (con su `SKILL.md`)    |
+| `.agents/skills/`  | Copia canónica de `spec/` y `spec-*/` (con su `SKILL.md`)       |
 | `.claude/skills/`  | Enlaces a esa copia para Claude Code                            |
 | `skills-lock.json` | Origen y versión de cada skill instalada, para reinstalar igual |
 
@@ -1433,10 +1432,10 @@ npx skills list
 ```
 
 En Claude Code, escribe `/` en una sesión nueva: deben aparecer `/spec` y
-`/spec-impl`. Las dos llevan `disable-model-invocation: true`, así que el
+los demás `/spec-*`. Todas llevan `disable-model-invocation: true`, así que el
 agente no las ejecuta por su cuenta; solo corren cuando las invocas.
 
-Los archivos de las skills son de terceros y no siguen el `.prettierrc` del
+Los archivos de las skills no siguen el `.prettierrc` del
 paso 6. Añádelos a `.prettierignore` para que `prettier:check` no falle en
 CI por ellos:
 
@@ -1446,9 +1445,9 @@ CI por ellos:
 skills-lock.json
 ```
 
-Revisa el diff antes del commit: es contenido de terceros que entra al
+Revisa el diff antes del commit: son instrucciones que entran al
 repositorio y que el agente obedecerá. Para actualizarlas usa
-`npx skills update`; para quitarlas, `npx skills@latest remove Klerith/fernando-skills`.
+`npx skills update`; para quitarlas, `npx skills@latest remove`.
 
 ## 18. Instalar impeccable
 
@@ -1683,8 +1682,8 @@ src/features/
 
 El ciclo de cada funcionalidad:
 
-1. `/spec` escribe el documento en `specs/NN-slug.md` y lo apruebas.
-2. `/spec-impl` la implementa por pasos.
+1. `/spec` escribe el documento en `specs/NN-slug.md` y lo apruebas con `/spec-approved`.
+2. `/spec-impl` la implementa, con un commit por paso.
 3. `/impeccable critique` revisa la pantalla.
 4. Anotas el cambio en `CHANGELOG.md` y, si aplica, en el README.
 5. Ejecutas las comprobaciones, haces el commit y abres el pull request.
@@ -1699,7 +1698,7 @@ mi-proyecto/
 ├── .agents/
 │   └── skills/
 │       ├── spec/
-│       └── spec-impl/
+│       └── spec-*/
 ├── .claude/
 │   └── skills/
 ├── .github/
@@ -1800,7 +1799,7 @@ entorno y código que depende accidentalmente del navegador.
 - [ ] `robots.txt`, `sitemap.xml` y `manifest.webmanifest` responden correctamente.
 - [ ] Los schemas JSON-LD describen contenido visible y verificable.
 - [ ] Favicon, imagen social, logo e iconos existen en las rutas documentadas.
-- [ ] `/spec` y `/spec-impl` aparecen en el agente, existe `specs/` y `.prettierignore` excluye las skills.
+- [ ] `/spec` y los demás `/spec-*` aparecen en el agente, existe `specs/` y `.prettierignore` excluye las skills.
 - [ ] Las acciones del CI están fijadas por SHA y `dependabot.yml` las actualiza.
 - [ ] Todos los iconos salen de `public/icon.svg` con `node scripts/icons.mjs`.
 - [ ] La documentación pasa el checklist de [/mydocs](/secrets/mydocs).

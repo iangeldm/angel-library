@@ -17,7 +17,6 @@ draft: false
 private: true
 technologies:
   - general/config/site-config-global
-  - skills/ia-skills/skill-fernando-skills
   - skills/ia-skills/skill-impeccable
   - skills/ia-skills/skill-app-store-compliance
   - git/repository-management/repository-rules-security
@@ -333,23 +332,24 @@ binario. Las variables `EXPO_PUBLIC_` también quedan a la vista. Las del usuari
 
 El resto de archivos de la raíz son documentos: se escriben en el paso 11.
 
-## 8. Instalar las skills de Fernando (fernando-skills)
+## 8. Instalar SpecFlow
 
 ### Objetivo
 
 Diseñar cada funcionalidad por escrito antes de programarla. `/spec` hace
-preguntas y escribe el documento; `/spec-impl` lo implementa por pasos. La
-[ficha de fernando-skills](/skills/ia-skills/skill-fernando-skills) explica las
-dos.
+preguntas y escribe el documento; `/spec-approved` lo aprueba y `/spec-impl` lo
+implementa por pasos. La
+[documentación de SpecFlow](https://github.com/iangeldm/specflow) explica los
+8 comandos.
 
 ```bash
-npx skills@latest add Klerith/fernando-skills
+npx skills@latest add iangeldm/specflow --skill '*'
 mkdir specs
 ```
 
 Elige alcance de proyecto y, en Windows sin permisos para crear enlaces, **Copy**.
-En una sesión nueva deben aparecer `/spec` y `/spec-impl`. Revisa el diff antes
-del commit: son instrucciones de terceros que el agente obedecerá.
+En una sesión nueva deben aparecer `/spec` y los demás `/spec-*`. Revisa el diff antes
+del commit: son instrucciones que el agente obedecerá.
 
 ## 9. Instalar impeccable
 
@@ -539,8 +539,8 @@ src/features/
 
 El ciclo de cada funcionalidad:
 
-1. `/spec` escribe el documento en `specs/NN-slug.md` y lo apruebas.
-2. `/spec-impl` la implementa por pasos.
+1. `/spec` escribe el documento en `specs/NN-slug.md` y lo apruebas con `/spec-approved`.
+2. `/spec-impl` la implementa, con un commit por paso.
 3. `/impeccable critique` revisa la pantalla a partir de una captura.
 4. Anotas el cambio en `CHANGELOG.md` y, si aplica, en el README.
 5. Ejecutas las comprobaciones, haces el commit y abres el pull request.
@@ -618,7 +618,7 @@ pnpm start
 - [ ] El CI pasa y sus acciones están fijadas por SHA.
 - [ ] `dependabot.yml` está activo.
 - [ ] Ninguna clave se compila dentro de la app.
-- [ ] `/spec`, `/spec-impl` e `/impeccable` aparecen en el agente y existe `specs/`.
+- [ ] `/spec`, los demás `/spec-*` e `/impeccable` aparecen en el agente y existe `specs/`.
 - [ ] Todos los iconos salen del mismo original y no queda ninguno de la plantilla.
 - [ ] La documentación pasa el checklist de [/mydocs](/secrets/mydocs).
 - [ ] No queda ningún `mi-app` ni `Mi App` sin reemplazar.

@@ -36,6 +36,8 @@ El formato sigue [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y l
 
 ### Cambiado
 
+- `/myastro`, `/mynext`, `/myexpo` y `/myrust` instalan
+  [SpecFlow](https://github.com/iangeldm/specflow) en vez de fernando-skills.
 - El CI de `/myastro` y `/mynext` usa Node 26, permisos de solo lectura y acciones
   fijadas por SHA.
 - `/myastro` explica por qué `compressHTML: true` va explícito en Astro 7, y corrige la
