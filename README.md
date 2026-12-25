@@ -4,7 +4,7 @@
 
 # angel.library
 
-### Personal library of technical knowledge: 845 entries in 24 categories, published as a static site in Spanish
+### Personal library of technical knowledge: 846 entries in 24 categories, published as a static site in Spanish
 
 [![CI](https://github.com/iangeldm/angel-library/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/iangeldm/angel-library/actions/workflows/ci.yml)
 [![Version](https://img.shields.io/badge/version-0.45.0-10B981)](CHANGELOG.md)
@@ -29,7 +29,7 @@
 
 ## What it is
 
-**845 entries** in **24 categories**. It isn't a blog: each entry exists so you can
+**846 entries** in **24 categories**. It isn't a blog: each entry exists so you can
 get back something concrete (a command, a pattern, a recipe) without reading a
 whole article again.
 

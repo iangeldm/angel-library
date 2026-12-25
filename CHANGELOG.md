@@ -6,7 +6,7 @@ El formato sigue [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y l
 
 ## [Unreleased]
 
-18 entradas nuevas y una subcategoría nueva en Paquetes.
+19 entradas nuevas y una subcategoría nueva en Paquetes.
 
 ### Añadido
 
@@ -19,7 +19,7 @@ El formato sigue [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y l
   guías de cada tecnología enlazan a ella en vez de repetirla.
 - **Pasos nuevos en `/myastro` y `/mynext`**: impeccable, logo e iconos,
   `.editorconfig` y `.gitignore`, Dependabot y cómo seguir creciendo.
-- **18 entradas nuevas**.
+- **19 entradas nuevas**.
   - **Recursos**: Algo Lab (Aprendizaje), Jellykit (Herramientas de
     desarrollo), Button Sounds (Animaciones), AWS Amplify (Servicios con
     capa gratuita) y Stitch Loop (IA).
@@ -28,7 +28,7 @@ El formato sigue [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y l
   - **Agentes → Claude Code**: guía de Anthropic para entregar código con
     Claude Code (`/code-review`, `/ship`, `/steward`).
   - **Aplicaciones**: Ladybird (Navegadores) y midulive (Video y grabación).
-  - **IA Tools → Skills**: migrate-to-rust y App Store Compliance.
+  - **IA Tools → Skills**: migrate-to-rust, App Store Compliance y SpecFlow.
   - **Hallazgos → Código y desarrollo**: rust-anything, Firecrawl y WSM.
   - **Hallazgos → IA y agentes**: FreeHand.
   - **Hallazgos → Web y producto**: Unkernel.
@@ -37,7 +37,7 @@ El formato sigue [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y l
 ### Cambiado
 
 - `/myastro`, `/mynext`, `/myexpo` y `/myrust` instalan
-  [SpecFlow](https://github.com/iangeldm/specflow) en vez de fernando-skills.
+  [SpecFlow](https://github.com/iangeldm/specflow) en vez de fernando-skills y enlazan a su ficha.
 - El CI de `/myastro` y `/mynext` usa Node 26, permisos de solo lectura y acciones
   fijadas por SHA.
 - `/myastro` explica por qué `compressHTML: true` va explícito en Astro 7, y corrige la
@@ -45,7 +45,7 @@ El formato sigue [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y l
 - README con la estructura común de todos los proyectos: logo, insignias, enlaces, qué es, stack, instalación, documentación, apoyo, licencia y autor.
 - CI con las acciones fijadas por SHA; plantillas de issues y de PR.
 - Dependencias a su última versión exacta. TypeScript sigue en 6.0 porque `typescript-eslint` aún no admite la 7.
-- Cifras del README, `docs/ARCHITECTURE.md` y `PRODUCT.md`: 845 entradas,
+- Cifras del README, `docs/ARCHITECTURE.md` y `PRODUCT.md`: 846 entradas,
   24 categorías y 187 subcategorías.
 
 ## [0.45.0] — 2026-11-17

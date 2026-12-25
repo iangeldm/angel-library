@@ -12,6 +12,7 @@ url: https://github.com/Klerith/fernando-skills
 technologies:
   - findings/hallazgos-recursos/matt-pocock-skills
   - skills/ia-skills/skill-find-skills
+  - skills/ia-skills/skill-specflow
 note: "Licencia MIT. Pensado para Claude Code; Cursor, Codex y Antigravity se soportan con un script de instalación que adapta el formato."
 warnings:
   - "/spec-impl crea y cambia de rama git por defecto; pon AutoCreateBranch: false en specs/.spec-config.yml si prefieres que pregunte antes."
@@ -151,6 +152,7 @@ Usa un prompt directo para un bug puntual, un refactor mecánico, un experimento
 ## Alternativas
 
 - [Skills de Matt Pocock](/findings/hallazgos-recursos/matt-pocock-skills): una colección más amplia de skills de ingeniería; fernando-skills se centra solo en el ciclo spec → implementación.
+- [SpecFlow](/skills/ia-skills/skill-specflow): parte de estas dos skills y añade comandos para aprobar, comprobar, cambiar y corregir specs.
 - Spec Kit de GitHub y otros marcos similares cubren el mismo enfoque con más ceremonia y plantillas. fernando-skills apuesta por dos comandos y una carpeta.
 - [find-skills](/skills/ia-skills/skill-find-skills) sirve para buscar otras opciones en el catálogo de skills.sh.
 

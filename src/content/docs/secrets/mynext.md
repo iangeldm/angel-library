@@ -25,6 +25,7 @@ technologies:
   - general/config/site-config-global
   - seo/nextjs/nextjs-seo-completo
   - skills/ia-skills/skill-impeccable
+  - skills/ia-skills/skill-specflow
   - git/repository-management/repository-rules-security
 warnings:
   - "Esta entrada es privada y solo se abre mediante el comando /mynext en la terminal de búsqueda."
@@ -1392,7 +1393,7 @@ El resto de archivos de la raíz son documentos: se escriben en el paso 20.
 ### Objetivo
 
 Dejar instaladas en el proyecto las skills de desarrollo guiado por specs
-de [SpecFlow](https://github.com/iangeldm/specflow): `/spec` diseña el documento
+de [SpecFlow](/skills/ia-skills/skill-specflow): `/spec` diseña el documento
 de una funcionalidad haciendo preguntas, `/spec-approved` lo aprueba y
 `/spec-impl` lo implementa paso a paso, con un commit por paso. Va después de
 los archivos del repositorio porque `/spec` lee primero la memoria del proyecto (`CLAUDE.md`, `AGENTS.md`,

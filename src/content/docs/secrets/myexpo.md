@@ -18,6 +18,7 @@ private: true
 technologies:
   - general/config/site-config-global
   - skills/ia-skills/skill-impeccable
+  - skills/ia-skills/skill-specflow
   - skills/ia-skills/skill-app-store-compliance
   - git/repository-management/repository-rules-security
 warnings:
@@ -339,7 +340,7 @@ El resto de archivos de la raíz son documentos: se escriben en el paso 11.
 Diseñar cada funcionalidad por escrito antes de programarla. `/spec` hace
 preguntas y escribe el documento; `/spec-approved` lo aprueba y `/spec-impl` lo
 implementa por pasos. La
-[documentación de SpecFlow](https://github.com/iangeldm/specflow) explica los
+[ficha de SpecFlow](/skills/ia-skills/skill-specflow) explica los
 8 comandos.
 
 ```bash

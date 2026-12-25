@@ -17,6 +17,7 @@ private: true
 technologies:
   - general/config/site-config-global
   - skills/ia-skills/skill-impeccable
+  - skills/ia-skills/skill-specflow
   - git/repository-management/repository-rules-security
 warnings:
   - "Esta entrada es privada y solo se abre mediante el comando /myrust en la terminal de búsqueda."
@@ -460,7 +461,7 @@ El resto de archivos de la raíz son documentos: se escriben en el paso 12.
 Diseñar cada funcionalidad por escrito antes de programarla. `/spec` hace
 preguntas y escribe el documento; `/spec-approved` lo aprueba y `/spec-impl` lo
 implementa por pasos. La
-[documentación de SpecFlow](https://github.com/iangeldm/specflow) explica los
+[ficha de SpecFlow](/skills/ia-skills/skill-specflow) explica los
 8 comandos.
 
 ```bash
